@@ -93,7 +93,7 @@
   "last_updated_per_sheet": "Per-tab status (2026-12-06): tabs marked \"UPDATED\" published; tabs marked \"PENDING UPDATES\"/\"UPDATES PENDING\"/month-old pricing pending are rejected as not current",
   "latest_thread_post_pt": "2026-11-10",
   "contact": "Leasehackr PM Autologicx; inquiry form linked on each tab",
-  "deals_pulled_all_deals_rows": 194,
+  "deals_pulled_all_deals_rows": 195,
   "access_status": "Accessible (public Google Sheet export). Dec 6, 2026: the previous sheet (1r0zVg09NP0GomWbGfsspF7MMWMz6corfhlWnRRzV7RQ) now requires sign-in (HTTP 401); Autologicx's Dec 5 \"DECEMBER PRICING IS LIVE\" thread posts link the new sheet above, which is what is used.",
   "notes": "Payments mostly include NY tax & fees (\"w/Tax\" column used when present; otherwise \"Monthly Pmt\" as listed or pre-tax, see payment_basis). DAS often \"only 1st month\". $399-$799 concierge fee. The sheet has find/replace damage (\"39\" became \"39Mo/10K\", e.g. \"$39Mo/10K9\"): any row with a damaged payment/MSRP/DAS/term cell is rejected; a damaged concierge-fee cell only blanks the fee. Also rejected: rows whose term text and Mileage column disagree, rows that disagree with their own calculator link, rows pasted from another brand (e.g. Mazda CX-50 on the Audi tab). 494 rows parsed, 331 published. Ford/Subaru/some Nissan/Toyota rows state no model year: 45 published with inferred year (2026, or 2025 from a \"25 Sentra\"-style section label), year_inferred=true. Dec 6: new sheet id (see access_status)."
  },
@@ -327,12 +327,12 @@
   "type": "Manufacturer (direct)",
   "region_states_served": "Tesla leasing states",
   "forum_thread_url_s": null,
-  "spreadsheet_url": "https://www.tesla.com/current-offers",
-  "last_updated_per_sheet": "Lease disclaimers: Model 3 apps after 10/22/2026, Model Y after 8/24/2026; $3,000 down, 36 mo, 10k mi, $695 acq. fee",
+  "spreadsheet_url": "https://www.tesla.com/model3/design?zip=95032 | https://www.tesla.com/modely/design?zip=95032",
+  "last_updated_per_sheet": "Design studio Lease tab, ZIP 95032 (Los Gatos, CA), seen 2026-12-06 11:45-11:55 AM PT",
   "latest_thread_post_pt": null,
   "contact": "tesla.com",
-  "deals_pulled_all_deals_rows": 0,
-  "access_status": "Checked 2026-12-06: tesla.com/current-offers loads but shows no $/mo lease figure (set by JavaScript per ZIP); tesla.com/compare/lease and design pages return HTTP 403 to automated fetches",
-  "notes": "No Tesla monthly payment could be read from tesla.com, so none is published. Third-party sites (e.g., Autoblog/CarsDirect, Dec 1-6) report December Tesla leases (36 mo/10k, ~$3,000 down + $695 acq. fee): Model Y RWD $499, Premium RWD $549, Premium AWD $649, Performance $749; Model 3 RWD $439, Premium RWD $449, Premium AWD $499, Performance $649. These are not copied from tesla.com, so they are not published."
+  "deals_pulled_all_deals_rows": 2,
+  "access_status": "Design studio Lease tab read for ZIP 95032 (tesla.com blocks automated fetches, so figures were captured from the browser view; no MSRP shown)",
+  "notes": "Two rows, the cheapest trim per model (build.py cheapest_per_model): 2026 Model 3 RWD $439/mo, $4,134 due at signing; 2026 Model Y RWD $499/mo, $4,195 due at signing (page total is $1 above $3,000 + first month + $695). Both 36 mo, 10k mi/yr, pre-tax. Factory-order quotes, not in-stock inventory; $395 disposition fee; $0.25/mi overage; $0-down option Model 3 $528/mo, Model Y $590/mo. MSRP left blank (not shown on the page, not looked up); model year not shown, 2026 assumed (year_inferred=true); no expiry date published."
  }
 ]
