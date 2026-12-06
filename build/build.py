@@ -583,7 +583,7 @@ PARSERS = [('nev', p_newview), ('pmi', p_pmi), ('wiz', p_wiz), ('hn', p_hn), ('l
            ('gen', lambda wb: p_cumming(wb, 'gen')), ('hyu', lambda wb: p_cumming(wb, 'hyu')),
            ('alx', lambda wb: parsers_extra.p_alx(wb)), ('nyc', lambda wb: parsers_extra.p_nyc(wb)), ('stl', lambda wb: parsers_extra.p_stl(wb))]
 
-CHEAPEST_PER_MODEL = ('Rivian (manufacturer)',)   # manufacturers where only the lowest-payment offer per model is published
+CHEAPEST_PER_MODEL = ('Rivian (manufacturer)', 'Tesla (manufacturer)')   # manufacturers where only the lowest-payment offer per model is published
 def cheapest_per_model(offers):
     """Manufacturer offers step: for brokers in CHEAPEST_PER_MODEL keep one offer per model, the lowest monthly payment
     (ties: lower due at signing, then lower MSRP). Other manufacturers' offers pass through unchanged."""
@@ -620,7 +620,7 @@ def main():
         print(f'{k}: {len(rows)} rows', file=sys.stderr)
     infer_years(allrows)
     if a.extra:
-        ex = cheapest_per_model(json.load(open(a.extra))); allrows += [dict(deal(**e), year_inferred=False) for e in ex]; print(f'extra: {len(ex)} rows', file=sys.stderr)
+        ex = cheapest_per_model(json.load(open(a.extra))); allrows += [dict(deal(**e), year_inferred=bool(e.get('year_inferred', False))) for e in ex]; print(f'extra: {len(ex)} rows', file=sys.stderr)
     json.dump(allrows, open(a.out_json, 'w'), indent=1, ensure_ascii=False)
     for f in FLAGS: print('FLAG', *f, sep=' | ', file=sys.stderr)
     if a.xlsx: write_xlsx(a.xlsx, allrows, wbs)

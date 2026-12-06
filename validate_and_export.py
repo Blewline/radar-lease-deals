@@ -85,7 +85,7 @@ def reasons(r):
     for k in ('make', 'model', 'trim_description'):
         v = r[k] or ''
         if k != 'trim_description' and not v: out.append(f'{k} missing')
-        elif re.search(r'(?<![\d.])\s\d$', v) and not re.search(r'\s\d$', (r['trim_description'] or '') + ' ' if k == 'model' else ''):
+        elif re.search(r'(?<![\d.])\s\d$', v) and not (k == 'model' and r['make'] == 'Tesla' and v == 'Model 3') and not re.search(r'\s\d$', (r['trim_description'] or '') + ' ' if k == 'model' else ''):   # 'Model 3' is Tesla's real model name
             out.append(f'{k} "{v}" has trailing stray digit')
         elif HEADER_RE.match(v): out.append(f'{k} "{v}" is header/section text')
     if SOLD_RE.search(r['unit_type_status'] or '') or SOLD_RE.search(r['notes'] or ''):
