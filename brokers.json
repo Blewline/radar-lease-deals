@@ -9,7 +9,7 @@
   "last_updated_per_sheet": "Per-tab (checked 2026-11-10): Mercedes \"11.8 updated\"; BMW \"11.2\"; Lexus \"10.13\"; Audi \"9.9\"; Porsche \"9.22\"; Hyundai \"8.21\"; Cadillac \"3.11\"; Toyota/VW/Kia undated",
   "latest_thread_post_pt": "2026-11-08 (Mercedes November thread)",
   "contact": "Text 949-628-8888; info@neviewauto.com (SoCal Subaru/Porsche/MB tabs: Pete 626-927-6396, neviewauto@gmail.com)",
-  "deals_pulled_all_deals_rows": 128,
+  "deals_pulled_all_deals_rows": 135,
   "access_status": "Accessible (public Google Sheet export)",
   "notes": "Payments are pre-tax. MB pricing requires AAA/Sam's Club/Fleet; BMW requires loyalty. Skipped in All Deals: \"Copy of Audi\" (old 2024/25 blowout copy) and 3 SoCal tabs with a single row and no model name. MSRPs mostly shown as \"$51,xxx\" → lower-bound numeric. Nov 10: 30 rows whose tab gave no model year restored with an inferred year (Mercedes/Audi tabs: 2026 = the only year stated on those tabs; Kia: 2026 current model year), flagged year_inferred=true."
  },
@@ -23,7 +23,7 @@
   "last_updated_per_sheet": "No sheet-wide date. Section labels (2026-11-10): BMW \"NOVEMBER DEALS\", Lexus \"LEXUS (NOVEMBER DEALS)\"; Audi & Honda \"OCTOBER DEALS\"; Range Rover \"AUGUST DEALS\"; Toyota/Acura \"UNDER CONSTRUCTION\"",
   "latest_thread_post_pt": "2026-11-09",
   "contact": "Text 949-736-3296 (also 858-568-2344); sales@platinummotorsimports.com",
-  "deals_pulled_all_deals_rows": 391,
+  "deals_pulled_all_deals_rows": 386,
   "access_status": "Accessible (public Google Sheet export)",
   "notes": "\"PMI DEALS MASTER SPREADSHEET\". Payments + tax; broker/service fee listed per unit. MSRP shown as \"(52k)\" -> rounded numeric. posted_date = section month label (YYYY-MM) when present, else PMI's latest post in the matching brand thread. Escalade IQL \"$2.,245\" (malformed in sheet) and Colorado \"$7,000 One Pay\" are not published. Nov 10: 28 no-year rows restored, year_inferred=true (Cadillac 2027 = only year stated on that tab; NorCal EQ fleet, Kia, GMC: 2026 current model year)."
  },
@@ -37,7 +37,7 @@
   "last_updated_per_sheet": "Per-tab \"UPDATED\" stamps (2026-11-10): 11/04 on most tabs; Audi 10/04; Lexus & CJDR 10/07",
   "latest_thread_post_pt": "2026-11-05",
   "contact": "Text (929) 414-9013; Mike@theleasewiz.com; WhatsApp + inquiry form linked in sheet",
-  "deals_pulled_all_deals_rows": 126,
+  "deals_pulled_all_deals_rows": 143,
   "access_status": "Accessible (public Google Sheet export)",
   "notes": "DAS column mostly reads \"Tax, Title, & License\" or \"INCEPTIONS\" (no $ figure), so effective monthly is not computed. Quotes assume top-tier credit with all rebates excl. affinity. Mercedes and Land Rover tabs list MSRP/term only (no payments)."
  },
@@ -51,7 +51,7 @@
   "last_updated_per_sheet": "New BMW tab: \"NOV 2026\"; Loaner BMW: \"OCT 2026\"; Mercedes & Cadillac tabs: \"Aug 2026\"; Lexus: \"Jul 2024\" (skipped)",
   "latest_thread_post_pt": "2026-11-10",
   "contact": "Text 201-754-8047 or Leasehackr PM",
-  "deals_pulled_all_deals_rows": 23,
+  "deals_pulled_all_deals_rows": 27,
   "access_status": "Accessible (public Google Sheet export, even though the forum preview says \"This Sheet is private\")",
   "notes": "DAS taken from the \"lease_das\" value inside each row's Leasehackr calculator link (tax & fees upfront); blank where no link. Broker fees $650–$1,499. Skipped in All Deals: \"Sold\" history tab, old \" Loaner cars\" tab, Jul-2024 Lexus tab. Many Mercedes rows are marked SOLD (kept, filter on status)."
  },
@@ -76,12 +76,12 @@
   "region_states_served": "Cumming, GA; ships nationwide",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/750114 (Genesis November)\nhttps://forum.leasehackr.com/t/786814 (Hyundai)",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1pRCqr7-fkwZagi2lBZdTTPTW-sPleLBa3buUK8BRlVI/edit (Genesis)  |  https://docs.google.com/spreadsheets/d/1iqg9AjbPU1oPn-KUFsGUDq5om87-RFXKyO7j9Cl4Ns0/edit (Hyundai)",
-  "last_updated_per_sheet": "Tabs \"NOVEMBER - NEW/LOANERS\"; Hyundai sheet \"Last synced: Nov 10, 2026 10:09 AM EST\"",
+  "last_updated_per_sheet": "Genesis tabs \"DECEMBER - NEW/LOANERS\"; Hyundai tabs \"NOVEMBER - NEW/LOANERS\" (sheet \"Last synced: Dec 6, 2026 7:30 AM EST\")",
   "latest_thread_post_pt": "2026-11-06",
   "contact": "DM, call (no texts) Aaron 470-789-6702, or amasih@genesisofcumming.com",
-  "deals_pulled_all_deals_rows": 57,
+  "deals_pulled_all_deals_rows": 105,
   "access_status": "Accessible (public Google Sheet export)",
-  "notes": "Payments + tax, 1st payment due at signing for GA. Genesis new-car and all Hyundai rows list no model year in the sheet, so they are not published (year is never inferred). Struck-through old loaner prices are ignored. Nov 10: sheets state no model year; 44 rows restored as 2026 (current model year for the November sheets), year_inferred=true."
+  "notes": "Payments + tax, 1st payment due at signing for GA. Genesis new-car and all Hyundai rows list no model year in the sheet, so they are not published (year is never inferred). Struck-through old loaner prices are ignored. Nov 10: sheets state no model year; 44 rows restored as 2026 (current model year for the November sheets), year_inferred=true. Dec 6: Genesis NEW tab now has a Year column and two payment columns (\"Pmt w/ Conquest\", \"Pmt w/ Loyalty\"; every deal needs loyalty OR conquest); the higher of the two is published and both appear in notes."
  },
  {
   "broker": "Autologicx",
@@ -89,13 +89,13 @@
   "type": "Broker",
   "region_states_served": "NY, NJ, CT, PA",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/740865 (Porsche/BMW/Genesis/Range Rover/Cadillac)\nhttps://forum.leasehackr.com/t/727868 (Acura/Honda/Ford/Chevy/Subaru/VW)\nhttps://forum.leasehackr.com/t/679279 (Hyundai/Kia/Toyota/Nissan/Infiniti/CJDR)",
-  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1r0zVg09NP0GomWbGfsspF7MMWMz6corfhlWnRRzV7RQ/edit",
-  "last_updated_per_sheet": "Per-tab status (2026-11-10): most tabs \"UPDATED\"; AUDI & CADILLAC \"UPDATES PENDING\", LEXUS \"PENDING UPDATES\", CJDR & LINCOLN \"SEPT PRICING PENDING\", GMCHUMMER \"JULY PRICING PENDING\" (these tabs rejected as not current)",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/19jME1kTUMUYJx4947tyakOnLaW1eiqs_9drERSNiSuA/edit",
+  "last_updated_per_sheet": "Per-tab status (2026-12-06): tabs marked \"UPDATED\" published; tabs marked \"PENDING UPDATES\"/\"UPDATES PENDING\"/month-old pricing pending are rejected as not current",
   "latest_thread_post_pt": "2026-11-10",
   "contact": "Leasehackr PM Autologicx; inquiry form linked on each tab",
-  "deals_pulled_all_deals_rows": 331,
-  "access_status": "Accessible (public Google Sheet export)",
-  "notes": "Payments mostly include NY tax & fees (\"w/Tax\" column used when present; otherwise \"Monthly Pmt\" as listed or pre-tax, see payment_basis). DAS often \"only 1st month\". $399-$799 concierge fee. The sheet has find/replace damage (\"39\" became \"39Mo/10K\", e.g. \"$39Mo/10K9\"): any row with a damaged payment/MSRP/DAS/term cell is rejected; a damaged concierge-fee cell only blanks the fee. Also rejected: rows whose term text and Mileage column disagree, rows that disagree with their own calculator link, rows pasted from another brand (e.g. Mazda CX-50 on the Audi tab). 494 rows parsed, 331 published. Ford/Subaru/some Nissan/Toyota rows state no model year: 45 published with inferred year (2026, or 2025 from a \"25 Sentra\"-style section label), year_inferred=true."
+  "deals_pulled_all_deals_rows": 191,
+  "access_status": "Accessible (public Google Sheet export). Dec 6, 2026: the previous sheet (1r0zVg09NP0GomWbGfsspF7MMWMz6corfhlWnRRzV7RQ) now requires sign-in (HTTP 401); Autologicx's Dec 5 \"DECEMBER PRICING IS LIVE\" thread posts link the new sheet above, which is what is used.",
+  "notes": "Payments mostly include NY tax & fees (\"w/Tax\" column used when present; otherwise \"Monthly Pmt\" as listed or pre-tax, see payment_basis). DAS often \"only 1st month\". $399-$799 concierge fee. The sheet has find/replace damage (\"39\" became \"39Mo/10K\", e.g. \"$39Mo/10K9\"): any row with a damaged payment/MSRP/DAS/term cell is rejected; a damaged concierge-fee cell only blanks the fee. Also rejected: rows whose term text and Mileage column disagree, rows that disagree with their own calculator link, rows pasted from another brand (e.g. Mazda CX-50 on the Audi tab). 494 rows parsed, 331 published. Ford/Subaru/some Nissan/Toyota rows state no model year: 45 published with inferred year (2026, or 2025 from a \"25 Sentra\"-style section label), year_inferred=true. Dec 6: new sheet id (see access_status)."
  },
  {
   "broker": "NYCLIFE (nyclife)",
@@ -107,7 +107,7 @@
   "last_updated_per_sheet": "Tabs \"Audi NOV\", \"BMW NOV\", \"Mercedes Benz NOV\", \"Volvo OCT\"; stale: \"Lexus JAN\", \"Porsche SEPT\", \"Polestar JULY\", \"Volvo One off JUNE\" (rejected)",
   "latest_thread_post_pt": "2026-11-05",
   "contact": "PM \"Nyclife\" on Leasehackr (name, zip, mileage, model)",
-  "deals_pulled_all_deals_rows": 60,
+  "deals_pulled_all_deals_rows": 74,
   "access_status": "Accessible (public Google Sheet export)",
   "notes": "Payments are pre-tax (\"Monthly Before Tax\"); broker fee ($499-$1,099) not included in payment. No DAS stated, so effective monthly is blank. BMW NOV: the \"Loyalty Incl\" column is published (sheet says loyalty is included in each deal); corporate and non-loyalty prices are in notes; the extra unlabeled \"Loyalty\" column is ignored. MSRPs are rounded by the broker; rows more than 3% off their own calculator link are rejected. BMW DEMOS / Land Rover tabs list 2022-2023 cars (rejected by year rule). 162 rows parsed, 60 published."
  },
@@ -121,7 +121,7 @@
   "last_updated_per_sheet": "Tabs \"VOLVO NOV\", \"INFINITI NOV\", \"MAZDA OCT\"; \"BENZ JUNE\" stale (rejected); tabs marked NOT IN USE skipped",
   "latest_thread_post_pt": "2026-11-10",
   "contact": "Leasehackr PM stellarauto",
-  "deals_pulled_all_deals_rows": 40,
+  "deals_pulled_all_deals_rows": 107,
   "access_status": "Accessible (published-to-web Google Sheet, xlsx export)",
   "notes": "Monthly payment is pre-tax; NJ tax, inception fees and full MSDs are paid at signing. DAS ($) is the lease_das value inside each row's Leasehackr calculator link and includes refundable MSDs, so effective monthly is conservative. Rows whose payment is >$15 off, or whose term/miles/MSRP differ from, their own calculator link are rejected; inventory \"SOLD\" or \"NA\" (= none available) rejected. 63 rows parsed, 40 published."
  },
@@ -313,13 +313,13 @@
   "type": "Manufacturer (direct)",
   "region_states_served": "Rivian leasing states",
   "forum_thread_url_s": null,
-  "spreadsheet_url": "https://rivian.com/r1s | https://rivian.com/r1t",
-  "last_updated_per_sheet": "Example offers valid 11/3/2026-11/30/2026",
+  "spreadsheet_url": "https://rivian.com/offers/december-2026-leasing | https://rivian.com/r1s | https://rivian.com/r1t",
+  "last_updated_per_sheet": "Example offers valid 12/1/2026-12/31/2026 (36 mo, 10k mi/yr)",
   "latest_thread_post_pt": null,
   "contact": "rivian.com",
-  "deals_pulled_all_deals_rows": 2,
-  "access_status": "Public manufacturer pages (fetched 2026-11-10)",
-  "notes": "Only the fully disclosed example offers (R1S Premium, R1T Premium) are published. Performance/Quad \"Est. lease\" figures on the same pages have no stated DAS/term, so they are not included."
+  "deals_pulled_all_deals_rows": 26,
+  "access_status": "Public manufacturer pages (fetched 2026-12-06)",
+  "notes": "All 26 fully disclosed example offers on rivian.com/offers/december-2026-leasing are published (2026 and 2027 R1S/R1T, Dual Standard through Quad; each lists price, 36 mo, payment and due at signing). The November offers (expired 11/30) were removed. MSRP is the price incl. $1,895 destination. Headline Premium offers match rivian.com/r1s ($1,209) and /r1t ($1,199)."
  },
  {
   "broker": "Tesla (manufacturer)",
@@ -332,7 +332,7 @@
   "latest_thread_post_pt": null,
   "contact": "tesla.com",
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "tesla.com/current-offers is public but the $/mo lease figure is filled in by JavaScript per ZIP; tesla.com design pages return HTTP 403 to automated fetches",
-  "notes": "No Tesla monthly payment could be read from tesla.com, so none is published. No Tesla broker deals with numbers found on Leasehackr (Nov 2026)."
+  "access_status": "Checked 2026-12-06: tesla.com/current-offers loads but shows no $/mo lease figure (set by JavaScript per ZIP); tesla.com/compare/lease and design pages return HTTP 403 to automated fetches",
+  "notes": "No Tesla monthly payment could be read from tesla.com, so none is published. Third-party sites (e.g., Autoblog/CarsDirect, Dec 1-6) report December Tesla leases (36 mo/10k, ~$3,000 down + $695 acq. fee): Model Y RWD $499, Premium RWD $549, Premium AWD $649, Performance $749; Model 3 RWD $439, Premium RWD $449, Premium AWD $499, Performance $649. These are not copied from tesla.com, so they are not published."
  }
 ]
