@@ -583,6 +583,19 @@ PARSERS = [('nev', p_newview), ('pmi', p_pmi), ('wiz', p_wiz), ('hn', p_hn), ('l
            ('gen', lambda wb: p_cumming(wb, 'gen')), ('hyu', lambda wb: p_cumming(wb, 'hyu')),
            ('alx', lambda wb: parsers_extra.p_alx(wb)), ('nyc', lambda wb: parsers_extra.p_nyc(wb)), ('stl', lambda wb: parsers_extra.p_stl(wb))]
 
+CHEAPEST_PER_MODEL = ('Rivian (manufacturer)',)   # manufacturers where only the lowest-payment offer per model is published
+def cheapest_per_model(offers):
+    """Manufacturer offers step: for brokers in CHEAPEST_PER_MODEL keep one offer per model, the lowest monthly payment
+    (ties: lower due at signing, then lower MSRP). Other manufacturers' offers pass through unchanged."""
+    best = {}
+    for i, e in enumerate(offers):
+        if e.get('broker') in CHEAPEST_PER_MODEL:
+            k = (e['broker'], e['model'])
+            rank = (e['monthly_payment_usd'], e.get('das_usd') or 0, e.get('msrp_usd') or 0)
+            if k not in best or rank < best[k][0]: best[k] = (rank, i)
+    keep = {i for _, i in best.values()}
+    return [e for i, e in enumerate(offers) if e.get('broker') not in CHEAPEST_PER_MODEL or i in keep]
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--sheets', default='/workspace/sheets_1110'); ap.add_argument('--download', action='store_true')
@@ -607,7 +620,7 @@ def main():
         print(f'{k}: {len(rows)} rows', file=sys.stderr)
     infer_years(allrows)
     if a.extra:
-        ex = json.load(open(a.extra)); allrows += [dict(deal(**e), year_inferred=False) for e in ex]; print(f'extra: {len(ex)} rows', file=sys.stderr)
+        ex = cheapest_per_model(json.load(open(a.extra))); allrows += [dict(deal(**e), year_inferred=False) for e in ex]; print(f'extra: {len(ex)} rows', file=sys.stderr)
     json.dump(allrows, open(a.out_json, 'w'), indent=1, ensure_ascii=False)
     for f in FLAGS: print('FLAG', *f, sep=' | ', file=sys.stderr)
     if a.xlsx: write_xlsx(a.xlsx, allrows, wbs)

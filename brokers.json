@@ -93,7 +93,7 @@
   "last_updated_per_sheet": "Per-tab status (2026-12-06): tabs marked \"UPDATED\" published; tabs marked \"PENDING UPDATES\"/\"UPDATES PENDING\"/month-old pricing pending are rejected as not current",
   "latest_thread_post_pt": "2026-11-10",
   "contact": "Leasehackr PM Autologicx; inquiry form linked on each tab",
-  "deals_pulled_all_deals_rows": 191,
+  "deals_pulled_all_deals_rows": 194,
   "access_status": "Accessible (public Google Sheet export). Dec 6, 2026: the previous sheet (1r0zVg09NP0GomWbGfsspF7MMWMz6corfhlWnRRzV7RQ) now requires sign-in (HTTP 401); Autologicx's Dec 5 \"DECEMBER PRICING IS LIVE\" thread posts link the new sheet above, which is what is used.",
   "notes": "Payments mostly include NY tax & fees (\"w/Tax\" column used when present; otherwise \"Monthly Pmt\" as listed or pre-tax, see payment_basis). DAS often \"only 1st month\". $399-$799 concierge fee. The sheet has find/replace damage (\"39\" became \"39Mo/10K\", e.g. \"$39Mo/10K9\"): any row with a damaged payment/MSRP/DAS/term cell is rejected; a damaged concierge-fee cell only blanks the fee. Also rejected: rows whose term text and Mileage column disagree, rows that disagree with their own calculator link, rows pasted from another brand (e.g. Mazda CX-50 on the Audi tab). 494 rows parsed, 331 published. Ford/Subaru/some Nissan/Toyota rows state no model year: 45 published with inferred year (2026, or 2025 from a \"25 Sentra\"-style section label), year_inferred=true. Dec 6: new sheet id (see access_status)."
  },
@@ -317,9 +317,9 @@
   "last_updated_per_sheet": "Example offers valid 12/1/2026-12/31/2026 (36 mo, 10k mi/yr)",
   "latest_thread_post_pt": null,
   "contact": "rivian.com",
-  "deals_pulled_all_deals_rows": 26,
+  "deals_pulled_all_deals_rows": 2,
   "access_status": "Public manufacturer pages (fetched 2026-12-06)",
-  "notes": "All 26 fully disclosed example offers on rivian.com/offers/december-2026-leasing are published (2026 and 2027 R1S/R1T, Dual Standard through Quad; each lists price, 36 mo, payment and due at signing). The November offers (expired 11/30) were removed. MSRP is the price incl. $1,895 destination. Headline Premium offers match rivian.com/r1s ($1,209) and /r1t ($1,199)."
+  "notes": "Only the cheapest December offer per model is published (build.py cheapest_per_model): 2026 R1S Dual Standard and 2026 R1T Dual Standard, both $1,049/mo, $8,944 due at signing, 36 mo, 10k mi/yr, valid 12/1-12/31/2026, from rivian.com/offers/december-2026-leasing. Other example offers on that page and the expired November offers are not published. MSRP includes $1,895 destination."
  },
  {
   "broker": "Tesla (manufacturer)",
