@@ -12,14 +12,25 @@ payment=None and a flag in notes so validate_and_export.py rejects it with a cle
 """
 import argparse, datetime, json, os, re, subprocess, sys, urllib.parse
 import openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import parsers_extra
 
-TODAY = datetime.date(2026, 11, 10)
+TODAY = datetime.date.today()  # overridden by --today
 SHEETS = {
     'nev': '1a2LGPqckDi_qBiDVECBrroh5M2v5YcqrAIaFGN6Sl5U', 'pmi': '1lJp8CvddZHpt4iDFJGXCSHxvUqzDtWOqvrgCla5145Y',
     'wiz': '17XIc0WpYVeQ5noZ66pkJrPoIYMXQ92cjj43yvMOOBv4', 'hn': '1wj42phKxrEIMgMo8BPqsweSq0zwZR-gA6e2IK3Cy4JY',
     'lig': '1pq7luu8sK1-BB63sKdiGzEnNta-qvxMjjdNhnmL5m3c', 'gen': '1pRCqr7-fkwZagi2lBZdTTPTW-sPleLBa3buUK8BRlVI',
-    'hyu': '1iqg9AjbPU1oPn-KUFsGUDq5om87-RFXKyO7j9Cl4Ns0'}
-def surl(k): return f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/edit'
+    'hyu': '1iqg9AjbPU1oPn-KUFsGUDq5om87-RFXKyO7j9Cl4Ns0',
+    'alx': '19jME1kTUMUYJx4947tyakOnLaW1eiqs_9drERSNiSuA', 'nyc': '1pWmLMPm_ICRZKMmvsTrm8RwPzeztfPb0owTvbdoWmZk',
+    'stl': 'e/2PACX-1vRe2KLm9TyQp-qMs6q4y-jEcJUkGjB5zXMF3D6-fn-3EwpL3RCGyivvX1SmT8KXtuWge3fjYoreGI_9'}  # Stellar = published-to-web sheet
+ALIAS = {'nev': 'newview', 'pmi': 'pmi', 'wiz': 'wiz', 'hn': 'hn308', 'lig': 'lightning', 'gen': 'genesis', 'hyu': 'hyundai',
+         'alx': 'autologicx', 'nyc': 'nyclife', 'stl': 'stellar'}
+def surl(k):
+    if SHEETS[k].startswith('e/'): return f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/pubhtml'
+    return f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/edit'
+def export_url(k):
+    if SHEETS[k].startswith('e/'): return f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/pub?output=xlsx'
+    return f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/export?format=xlsx'
 MONTHS = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
 FLAGS = []  # (broker, tab, row, message)
 
@@ -328,6 +339,7 @@ def p_wiz(wb):
         for i in range(hi + 1, len(rows)):
             r = rows[i] + [None] * 16
             yv = r[cy]
+            if isinstance(yv, str) and re.fullmatch(r'\s*20\d\d(\.0+)?\s*', yv): yv = int(float(yv))   # Dec 2026: Lease Wizards sheets store years as text
             if not isinstance(yv, (int, float)):
                 s = cell_str(yv)
                 if s and s.upper() in MAKE_NORM and all(c is None for j, c in enumerate(r) if j != cy): section_make = MAKE_NORM[s.upper()]
@@ -503,13 +515,23 @@ def p_cumming(wb, which):
             if not cells or not c0 or c0 == 'OUT OF STOCK': continue
             g = lambda pat: (lambda j: r[j] if j is not None else None)(col(cells, pat))
             pay = num(g(r'^payment$')); msrp = num(g(r'^msrp$'))
+            alt_notes = []
+            if pay is None:   # Dec 2026 Genesis layout: 'Pmt w/ Conquest' + 'Pmt w/ Loyalty' (every deal needs loyalty OR conquest); publish the higher, note both
+                pc, pl = num(g(r'^pmt w/ conquest$')), num(g(r'^pmt w/ loyalty$'))
+                vals = [v for v in (pc, pl) if v is not None]
+                if vals:
+                    pay = max(vals)
+                    alt_notes.append(f'Sheet lists two payments: w/ Conquest ${money_str(pc)}, w/ Loyalty ${money_str(pl)}; the higher is shown (either qualifies; deal requires loyalty or conquest)' if pc != pl else f'Same payment w/ Conquest and w/ Loyalty (${money_str(pc)}); deal requires loyalty or conquest')
             if pay is None: continue
+            ycell = g(r'^year$')
+            yr_row = int(num(ycell)) if num(ycell) else None
             termtxt = cell_str(g(r'^term$'))
             tm = re.match(r'(\d+)\s*/\s*([\d.]+)', termtxt or '')
             term = int(tm.group(1)) if tm else (int(dt_m.group(1)) if dt_m else None)
             miles = int(float(tm.group(2)) * 1000) if tm else (int(dt_m.group(2).replace(',', '')) if dt_m else None)
             status_cell = next((cell_str(c) for c in r[9:] if cell_str(c) and re.fullmatch(r'sold|pending', cell_str(c), re.I)), None)
             extras = [f'Stock {c0}', f'{cell_str(g("^exterior"))} / {cell_str(g("^interior"))}']
+            extras += alt_notes
             for lab in ('comp/loyalty', 'lease cash', 'miles'):
                 v = g('^' + re.escape(lab) + '$')
                 if v is not None: extras.append(f'{lab}: {v}')
@@ -518,39 +540,81 @@ def p_cumming(wb, which):
             if status_cell: extras.append(f'{status_cell.upper()} (per sheet)')
             out.append(deal(**B, source_tab=f'{make}: {ws.title}', tab_updated_per_sheet=synced or ws.title,
                             unit_type_status=('Loaner' if loaner else 'New') + (' - Sold' if status_cell else ' - Available (listed)'),
-                            year=year_of(section), make=make, model=strip_year(section), trim_description=cell_str(g('^model$')),
+                            year=yr_row or year_of(section), make=make, model=strip_year(section), trim_description=cell_str(g('^model$')),
                             msrp_as_listed=cell_str(g('^msrp$')), msrp_usd=int(msrp) if msrp else None, msrp_approx='N' if msrp else None,
                             monthly_payment_usd=pay, das_usd=None, das_first_only=True, term_mo=term, miles_yr=miles,
                             notes=join(*extras), posted_date=posted))
     return out
 
+# ---------------- model-year inference (Nov 10 rule set) ----------------
+def infer_years(rows):
+    """Fill a missing model year ONLY from evidence in the same sheet, flagging year_inferred=True:
+    1. a year-bearing section label recorded by the parser (r['_year_hint'] = (year, label))
+    2. the same model at the same MSRP listed with a stated year elsewhere on the tab
+    3. every row on the tab that states a year (>=3 rows) says the same year, and it is not older than the sheet month's year
+    4. otherwise the current model year for the sheet month (calendar year of posted_date / run month)
+    Nothing else is ever guessed."""
+    tabs = {}
+    for r in rows: tabs.setdefault((r['broker'], r['source_tab']), []).append(r)
+    for (b, t), rs in tabs.items():
+        stated = [r for r in rs if r.get('year') and not r.get('year_inferred')]
+        years = {r['year'] for r in stated}
+        for r in rs:
+            hint = r.pop('_year_hint', None)
+            r.setdefault('year_inferred', False)
+            if r.get('year'): continue
+            if hint:
+                y, why = hint[0], f'section label "{hint[1]}" on the sheet'
+            else:
+                same = {s['year'] for s in stated if s['model'] == r['model'] and s['msrp_usd'] and s['msrp_usd'] == r['msrp_usd']}
+                if len(same) == 1:
+                    y = same.pop(); why = f'same model and MSRP listed as {y} elsewhere on this tab'
+                elif len(years) == 1 and len(stated) >= 3 and next(iter(years)) >= int(str(r.get('posted_date') or TODAY.isoformat())[:4]):
+                    y = next(iter(years)); why = f'every row on this tab that states a year says {y}'
+                else:
+                    mon = str(r.get('posted_date') or TODAY.isoformat())[:7]
+                    y = int(mon[:4]); why = f'current model year for the sheet month ({mon})'
+            r['year'] = y; r['year_inferred'] = True
+            r['notes'] = join(r.get('notes'), f'Model year not stated in sheet; inferred {y} ({why})')
+    for r in rows: r.pop('_year_hint', None); r.setdefault('year_inferred', False)
+    return rows
+
 PARSERS = [('nev', p_newview), ('pmi', p_pmi), ('wiz', p_wiz), ('hn', p_hn), ('lig', p_lig),
-           ('gen', lambda wb: p_cumming(wb, 'gen')), ('hyu', lambda wb: p_cumming(wb, 'hyu'))]
+           ('gen', lambda wb: p_cumming(wb, 'gen')), ('hyu', lambda wb: p_cumming(wb, 'hyu')),
+           ('alx', lambda wb: parsers_extra.p_alx(wb)), ('nyc', lambda wb: parsers_extra.p_nyc(wb)), ('stl', lambda wb: parsers_extra.p_stl(wb))]
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--sheets', default='/workspace/sheets_1110'); ap.add_argument('--download', action='store_true')
     ap.add_argument('--threads'); ap.add_argument('--extra')
     ap.add_argument('--xlsx'); ap.add_argument('--out-json', default='all_deals_raw.json')
+    ap.add_argument('--today', help='YYYY-MM-DD run date (default: today, PT)')
     a = ap.parse_args()
+    global TODAY
+    if a.today: TODAY = datetime.date.fromisoformat(a.today)
+    parsers_extra.b = sys.modules[__name__]
     if a.threads: THREADS.update(json.load(open(a.threads)))
     os.makedirs(a.sheets, exist_ok=True)
     allrows = []; wbs = {}
     for k, fn in PARSERS:
-        p = os.path.join(a.sheets, SHEETS[k] + '.xlsx')
+        p = os.path.join(a.sheets, SHEETS[k].replace('e/', '') + '.xlsx')
+        if not a.download and not os.path.exists(p) and os.path.exists(os.path.join(a.sheets, ALIAS[k] + '.xlsx')):
+            p = os.path.join(a.sheets, ALIAS[k] + '.xlsx')
         if a.download:
-            subprocess.run(['curl', '-sfL', '-o', p, f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/export?format=xlsx'], check=True)
-        wb = openpyxl.load_workbook(p, data_only=True); wbs[k] = wb
+            subprocess.run(['curl', '-sfL', '-o', p, export_url(k)], check=True)
+        wb = openpyxl.load_workbook(p, data_only=True); wb._path = p; wbs[k] = wb
         rows = fn(wb); allrows += rows
         print(f'{k}: {len(rows)} rows', file=sys.stderr)
+    infer_years(allrows)
     if a.extra:
-        ex = json.load(open(a.extra)); allrows += [deal(**e) for e in ex]; print(f'extra: {len(ex)} rows', file=sys.stderr)
+        ex = json.load(open(a.extra)); allrows += [dict(deal(**e), year_inferred=False) for e in ex]; print(f'extra: {len(ex)} rows', file=sys.stderr)
     json.dump(allrows, open(a.out_json, 'w'), indent=1, ensure_ascii=False)
     for f in FLAGS: print('FLAG', *f, sep=' | ', file=sys.stderr)
     if a.xlsx: write_xlsx(a.xlsx, allrows, wbs)
 
 RAW_TABS = {'nev': 'Raw - neviewauto', 'pmi': 'Raw - PMI', 'wiz': 'Raw - Lease Wizards', 'hn': 'Raw - HN308',
-            'lig': 'Raw - Lightning Auto', 'gen': 'Raw - Genesis-Hyundai GA', 'hyu': 'Raw - Genesis-Hyundai GA'}
+            'lig': 'Raw - Lightning Auto', 'gen': 'Raw - Genesis-Hyundai GA', 'hyu': 'Raw - Genesis-Hyundai GA',
+            'alx': 'Raw - Autologicx', 'nyc': 'Raw - NYCLIFE', 'stl': 'Raw - Stellar Auto'}
 def write_xlsx(path, rows, wbs):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     from validate_and_export import COLS, KEYS

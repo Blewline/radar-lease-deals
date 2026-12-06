@@ -18,12 +18,12 @@ COLS = ['Broker','LH Username','Source Tab','Tab Updated (per sheet)','Unit Type
         'Trim / Description','MSRP (as listed)','MSRP ($)','MSRP Approx?','Monthly Payment ($)','Payment Basis',
         'Due at Signing (as listed)','DAS ($)','Term (mo)','Miles/yr','Region','Broker/Service Fee','Notes',
         'Effective Monthly ($)','Effective Monthly incl. Broker Fee ($)','% of MSRP (payment/MSRP)','Spreadsheet URL',
-        'Posted Date','Expires','Source URL']
+        'Posted Date','Expires','Source URL','Year Inferred?']
 KEYS = ['broker','lh_username','source_tab','tab_updated_per_sheet','unit_type_status','year','make','model',
         'trim_description','msrp_as_listed','msrp_usd','msrp_approx','monthly_payment_usd','payment_basis',
         'due_at_signing_as_listed','das_usd','term_mo','miles_yr','region','broker_service_fee','notes',
         'effective_monthly_usd','effective_monthly_incl_broker_fee_usd','pct_of_msrp_payment_msrp','spreadsheet_url',
-        'posted_date','expires','source_url']
+        'posted_date','expires','source_url','year_inferred']
 COL2KEY = dict(zip(COLS, KEYS))
 INTS = {'year','msrp_usd','das_usd','term_mo','miles_yr'}
 # posted_date / expires: ISO 'YYYY-MM-DD', or 'YYYY-MM' when the source only names the month; null if unknown
@@ -32,7 +32,7 @@ NUMS = INTS | {'monthly_payment_usd','effective_monthly_usd','effective_monthly_
 SOLD_RE = re.compile(r'\b(sold(\s*out)?|program\s+ended)\b', re.I)
 LABEL_RE = re.compile(r'\s*-\s*MULTIPLE UNITS\b', re.I)   # section label pasted into model text
 HEADER_RE = re.compile(r'^(model|trim|payment|msrp|term|stock\s*#?|year|make|notes?|location|broker fee|'
-                       r'(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*( deals)?|norcal|socal|out of stock)$', re.I)
+                       r'(january|february|march|april|may|june|july|august|september|sept|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)( 20\d\d)?( deals)?|norcal|socal|out of stock)$', re.I)
 
 def to_num(v, key):
     if v is None or (isinstance(v, str) and v.strip() == ''): return None
@@ -45,6 +45,7 @@ def normalize(r):
     for k in KEYS:
         v = r.get(k)
         if k in NUMS: v = to_num(v, k)
+        elif k == 'year_inferred': v = v is True or str(v).strip().lower() in ('true', '1', 'yes', 'y')
         elif isinstance(v, str): v = v.strip() or None
         out[k] = v
     return out
@@ -91,6 +92,10 @@ def reasons(r):
         out.append('SOLD / SOLD OUT / PROGRAM ENDED')
     if re.search(r'malformed amount', r['notes'] or ''):
         out.append('malformed amount in source sheet (flagged by build.py, not guessed)')
+    for mk in re.findall(r'⚠ ([^;]+)', r['notes'] or ''):   # build.py could not verify this row
+        out.append(mk.strip())
+    if m and mi and m == mi: out.append(f'MSRP {m} equals miles/yr {mi} (MSRP/mileage columns confused)')
+    if re.search(r'\bpending\b', r['tab_updated_per_sheet'] or '', re.I): out.append('broker marks tab pricing as pending')
     today = datetime.date.today().isoformat()
     for k in ('posted_date', 'expires'):
         v = r.get(k)
@@ -138,6 +143,9 @@ def main():
     with open(os.path.join(a.out, 'rejected_rows.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['source_row', 'reason'] + KEYS)
         for i in sorted(rej): w.writerow([i + 2, '; '.join(rej[i])] + [rows[i][k] for k in KEYS])
+    from collections import Counter
+    rc = Counter(re.sub(r'"[^"]*"|\$?[\d,.]+%?', '#', x) for v in rej.values() for x in v)
+    for k, v in rc.most_common(): print(f'  reject {v:4d}  {k}')
     print(f'input {len(rows)} | pass {len(clean_rows)} | rejected {len(rej)} | fixed {sum(1 for i,f in fixes.items() if f and i not in rej)} | previous {prev}')
     if prev and len(clean_rows) < 0.5 * prev:
         print(f'REFUSING TO PUBLISH: {len(clean_rows)} < 50% of previous {prev}', file=sys.stderr); sys.exit(2)
@@ -145,12 +153,13 @@ def main():
     json.dump(clean_rows, open(os.path.join(a.out, 'deals.json'), 'w'), indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, 'deals.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, KEYS); w.writeheader()
-        for r in clean_rows: w.writerow({k: ('' if v is None else v) for k, v in r.items()})
+        for r in clean_rows: w.writerow({k: ('' if v is None else ('true' if v is True else 'false' if v is False else v)) for k, v in r.items()})
     pds = sorted(str(r['posted_date']) for r in clean_rows if r.get('posted_date'))
     json.dump({'updated_at': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
                'data_month': a.data_month or datetime.date.today().strftime('%Y-%m'),
                'source': 'Leasehackr broker public Google Sheets + manufacturer lease offer pages', 'deal_count': len(clean_rows),
                'broker_count': len({r['broker'] for r in clean_rows}),
+               'year_inferred_count': sum(1 for r in clean_rows if r.get('year_inferred')),
                'posted_date_min': pds[0] if pds else None, 'posted_date_max': pds[-1] if pds else None},
               open(meta_path, 'w'), indent=1)
     if a.write_xlsx and not a.json:
