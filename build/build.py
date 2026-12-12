@@ -314,7 +314,50 @@ def p_pmi(wb):
 # ---------------- Lease Wizards ----------------
 WIZ_MAKE = {'Acura': 'Acura', 'Mazda': 'Mazda', 'Nissan': 'Nissan', 'Hyundai': 'Hyundai', 'Honda': 'Honda', 'Volkswagen': 'Volkswagen',
             'Infiniti': 'Infiniti', 'Volvo': 'Volvo', 'KIA': 'Kia', 'Audi': 'Audi', 'BMW': 'BMW', 'Toyota': 'Toyota',
-            'Mercedes': 'Mercedes-Benz', 'LEXUS': 'Lexus', 'Land Rover': 'Land Rover', 'CJDR': None, 'CPODEMOSPECIALS': None}
+            'Mercedes': 'Mercedes-Benz', 'LEXUS': 'Lexus', 'Land Rover': 'Land Rover', 'CJDR': None, 'CPODEMOSPECIALS': None,
+            'Genesis': 'Genesis'}  # Dec 12, 2026: same Year/Model/Trim/MSRP/Term/Mileage/Payment layout as the other make tabs
+
+def wiz_header(rows, tab):
+    """Lease Wizards header row. The year column is normally labeled 'Year'.
+
+    Dec 12, 2026: the Nissan tab's year header cell is garbled ('ip[oub'), so a search for
+    '^year' misses the row and the whole tab is skipped. Accept the column immediately left
+    of 'Model' only when it holds real model years: at least three values, every numeric
+    value in 2024-2028. Other text in that column (section labels, footer links) is ignored.
+    A non-year number means this is not the year column — the tab stays skipped. No money
+    figure is read from this column.
+    """
+    hi, cells = find_header(rows, [r'^year', r'monthly payment'])
+    if hi is not None:
+        return hi, cells
+    hi, cells = find_header(rows, [r'^model$', r'monthly payment'])
+    if hi is None:
+        return None, None
+    cmo = col(cells, r'^model$')
+    if cmo is None or cmo < 1 or re.search(r'^make$', cells[cmo - 1] or ''):
+        return None, None
+    cand = cmo - 1
+    yrs = []
+    for r in rows[hi + 1:]:
+        if cand >= len(r) or r[cand] is None:
+            continue
+        v = r[cand]
+        if isinstance(v, bool):
+            return None, None
+        if isinstance(v, (int, float)):
+            if not float(v).is_integer():
+                return None, None
+            yrs.append(int(v))
+        elif isinstance(v, str) and re.fullmatch(r'\s*20\d\d(\.0+)?\s*', v):
+            yrs.append(int(float(v)))
+        elif isinstance(v, str) and re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', v):
+            return None, None
+    if len(yrs) < 3 or not all(2024 <= y <= 2028 for y in yrs):
+        return None, None
+    cells = list(cells)
+    cells[cand] = 'year'
+    print(f'wiz: {tab}: header cell {rows[hi][cand]!r} is not "Year"; column left of Model holds model years {min(yrs)}-{max(yrs)} ({len(yrs)} values)', file=sys.stderr)
+    return hi, cells
 MAKE_NORM = {'BENZ': 'Mercedes-Benz', 'MERCEDES': 'Mercedes-Benz', 'VOLKSWAGEN': 'Volkswagen', 'VW': 'Volkswagen', 'BMW': 'BMW',
              'AUDI': 'Audi', 'PORSCHE': 'Porsche', 'TOYOTA': 'Toyota', 'LEXUS': 'Lexus', 'HONDA': 'Honda', 'ACURA': 'Acura',
              'KIA': 'Kia', 'HYUNDAI': 'Hyundai', 'GENESIS': 'Genesis', 'VOLVO': 'Volvo', 'JEEP': 'Jeep', 'RAM': 'Ram',
@@ -331,7 +374,7 @@ def p_wiz(wb):
             for c in r:
                 m = re.match(r'UPDATED:\s*(\d{1,2})/(\d{1,2})', cell_str(c) or '', re.I)
                 if m: stamp, posted = cell_str(c), md_date(int(m.group(1)), int(m.group(2)))
-        hi, cells = find_header(rows, [r'^year', r'monthly payment'])
+        hi, cells = wiz_header(rows, ws.title)
         if hi is None: continue
         cy, cmk, cmo, ctr, cms = col(cells, r'^year'), col(cells, r'^make'), col(cells, r'^model'), col(cells, r'^trim'), col(cells, r'^msrp')
         cte, cmi, cpa, cda, cal = col(cells, r'^term'), col(cells, r'^mileage'), col(cells, r'monthly payment'), col(cells, r'due at signing'), col(cells, r'all in')
@@ -440,12 +483,22 @@ def p_lig(wb):
              broker_service_fee='$499')
     for ws in wb.worksheets:
         rows = rows_of(ws)
+        if not rows:  # Dec 12, 2026: empty Inventory tabs export with max_row 1 but no cells; rows[0] would raise
+            print(f'lig: {ws.title}: empty tab, skipped', file=sys.stderr)
+            continue
         title = next((cell_str(c) for c in rows[0] if cell_str(c)), None)
         posted = month_label(title)
-        hi, cells = find_header(rows, [r'model year', r'36m'])
+        # Dec 12, 2026: Ford/CDJR/Mazda renamed the 36-month column from '36M Calculator' to 'Calculator'.
+        # Prefer a header that still says 36m; an exact 'Calculator' cell is the 36-month column only when no 36m header exists.
+        hi, cells = find_header(rows, [r'model year', r'36m|^calculator$'])
         if hi is None: continue
         cy, cm, ct, cms, cdi, cre = 0, 1, 2, 3, col(cells, 'discount'), col(cells, 'rebates')
-        c36, c48, cda, cco, cno = col(cells, '36m'), col(cells, '48m'), col(cells, 'due at signing'), col(cells, '^comment'), col(cells, '^note$')
+        c36 = col(cells, r'36m')
+        if c36 is None:
+            c36 = col(cells, r'^calculator$')
+            if c36 is None: continue
+            print(f'lig: {ws.title}: 36-month column header is {rows[hi][c36]!r}', file=sys.stderr)
+        c48, cda, cco, cno = col(cells, '48m'), col(cells, 'due at signing'), col(cells, '^comment'), col(cells, '^note$')
         tabmake = 'Ford' if 'Ford' in ws.title else 'Mazda' if 'Mazda' in ws.title else None
         cur_y = cur_m = None
         for i in range(hi + 1, len(rows)):
@@ -472,11 +525,12 @@ def p_lig(wb):
                              f'rebates ${reb:,.0f}' if reb is not None else None, comment,
                              '🔥 flagged by broker' if fire else None,
                              'Effective = payment (DAS is 1st payment only; excludes tax/TT&L)', prob)
+                basis_col = cell_str(rows[hi][cc]) or ('36M Calculator' if term == 36 else '48M calculator')
                 out.append(deal(**B, source_tab=ws.title, tab_updated_per_sheet=title.strip() if title else None, unit_type_status='New',
                                 year=cur_y, make=make, model=cur_m.strip(), trim_description=trim_clean,
                                 msrp_as_listed=cell_str(r[cms]), msrp_usd=int(msrp) if msrp else None, msrp_approx='N' if msrp else None,
                                 monthly_payment_usd=pay,
-                                payment_basis=f'Estimate per sheet disclaimer (sheet column: "{"36M Calculator" if term == 36 else "48M calculator"}")',
+                                payment_basis=f'Estimate per sheet disclaimer (sheet column: "{basis_col}")',
                                 due_at_signing_as_listed=cell_str(r[cda]), das_usd=None, das_first_only=True, term_mo=term,
                                 fee_num=499, notes=notes, posted_date=posted))
     return out
