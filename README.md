@@ -1,6 +1,6 @@
 # radar-lease-deals
 
-Car lease deals pulled from Leasehackr brokers' public Google Sheets, plus manufacturer lease offers for direct-sale brands (snapshot Dec 6, 2026 PT, `data_month` 2026-12). Figures are copied from each source; confirm with the broker/manufacturer before quoting.
+Car lease deals pulled from Leasehackr brokers' public Google Sheets, plus manufacturer lease offers for direct-sale brands (snapshot Dec 12, 2026 PT, `data_month` 2026-12). Lease Wizards' Genesis tab is included. Figures are copied from each source; confirm with the broker/manufacturer before quoting.
 
 ## Files
 - `deals.json` – array of deal objects (the "All Deals" sheet). snake_case keys, numbers as numbers, `null` for blanks.
