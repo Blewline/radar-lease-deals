@@ -1,6 +1,6 @@
 # radar-lease-deals
 
-Car lease deals pulled from Leasehackr brokers' public Google Sheets, plus manufacturer lease offers for direct-sale brands (snapshot Dec 12, 2026 PT, `data_month` 2026-12). Lease Wizards' Genesis tab is included. Figures are copied from each source; confirm with the broker/manufacturer before quoting.
+Car lease deals pulled from Leasehackr brokers' public Google Sheets, plus manufacturer lease offers for direct-sale brands (snapshot Dec 6, 2026 PT, `data_month` 2026-12). Figures are copied from each source; confirm with the broker/manufacturer before quoting.
 
 ## Files
 - `deals.json` – array of deal objects (the "All Deals" sheet). snake_case keys, numbers as numbers, `null` for blanks.
@@ -36,7 +36,7 @@ python3 build/build.py --download --sheets /workspace/sheets_YYYYMMDD --threads 
   --extra build/manufacturer_offers_YYYY-MM.json --xlsx /workspace/leasehackr_broker_master.xlsx
 python3 validate_and_export.py --xlsx /workspace/leasehackr_broker_master.xlsx --write-xlsx --data-month YYYY-MM
 ```
-If a broker's sheet starts returning HTTP 401 (sign-in required) the broker usually moved to a new sheet: look in the broker's latest forum thread posts and update `SHEETS` in `build/build.py` (Autologicx moved on Dec 5, 2026). Money parsing is strict: a malformed figure in a sheet (e.g. PMI's Escalade "$2.,245") is flagged and rejected, never guessed.
+If a broker's sheet starts returning HTTP 401 (sign-in required) the broker usually moved to a new sheet: look in the broker's latest forum thread posts and update `SHEETS` in `build/build.py` (Autologicx moved on Dec 5, 2026). Dec 15, 2026: Stellar's Nissan tab holds per-car calculator blocks under the deal table; `p_stl` now only reads rows whose Year cell is a real model year (previously 44 of those blocks were read as year-10000 junk rows and rejected). Money parsing is strict: a malformed figure in a sheet (e.g. PMI's Escalade "$2.,245") is flagged and rejected, never guessed.
 
 ## Data validation (`validate_and_export.py`)
 The site does no filtering, so every published row is validated first. Rows are rejected when:

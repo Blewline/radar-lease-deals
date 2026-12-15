@@ -390,6 +390,9 @@ def p_stl(wb):
             r = list(rows[i]) + [None] * 20
             cells = [b.cell_str(c) for c in r]
             if not isinstance(r[cy], (int, float)): continue
+            # Dec 15: Stellar's Nissan tab has per-car calculator blocks below the deal table (MONTHS | MILES/YR | MSRP ...);
+            # their 2nd cell (10000 mi/yr) was read as a model year. Only rows whose year cell is a real model year are deals.
+            if not (2000 <= r[cy] <= 2100): continue
             model = cells[cmo]
             if not model: continue
             inv = (cells[ci] or '').strip().upper()

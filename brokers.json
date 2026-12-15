@@ -164,7 +164,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-11-10: still HTTP 401 (private). Not accessible: Google returned HTTP 401 (sheet requires sign-in / not shared publicly). Also linked from Mercedes (759811), Exotics (770167), Toy/Lex/Volvo/Cady (759814) threads.",
+  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: Google returned HTTP 401 (sheet requires sign-in / not shared publicly). Also linked from Mercedes (759811), Exotics (770167), Toy/Lex/Volvo/Cady (759814) threads.",
   "notes": null
  },
  {
@@ -178,7 +178,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-11-10: still HTTP 401 (private). Not accessible: HTTP 401 (private). Also in Hyundai (685828), Audi/BMW (760464), CDJR/GM (685946) threads.",
+  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private). Also in Hyundai (685828), Audi/BMW (760464), CDJR/GM (685946) threads.",
   "notes": null
  },
  {
@@ -192,7 +192,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-11-10: still HTTP 401 (private). Not accessible: both sheets HTTP 401 (private). Regional threads: South, Midwest, Northeast (e.g. 603936, 605426, 612936).",
+  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: both sheets HTTP 401 (private). Regional threads: South, Midwest, Northeast (e.g. 603936, 605426, 612936).",
   "notes": null
  },
  {
@@ -206,7 +206,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-11-10: still HTTP 401 (private). Not accessible: HTTP 401 (private). Southeast/FL BMW, Mercedes (679276), Genesis/Lexus (681054).",
+  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private). Southeast/FL BMW, Mercedes (679276), Genesis/Lexus (681054).",
   "notes": null
  },
  {
@@ -220,7 +220,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-11-10: still HTTP 401 (private). Not accessible: HTTP 401 (private).",
+  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private).",
   "notes": null
  },
  {
@@ -234,7 +234,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-11-10: still HTTP 401 (private). Not accessible: HTTP 401 (private). BMW/Audi/MBZ thread 555387, Cadillac/Porsche 606194.",
+  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private). BMW/Audi/MBZ thread 555387, Cadillac/Porsche 606194.",
   "notes": null
  },
  {
@@ -248,7 +248,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled (not added in this pass). Tabs: Infiniti OCT 26, Mercedes JUL 26, Volvo JUL 26, Lexus JUN 26.",
+  "access_status": "Public, but not pulled (not added in this pass). Tabs: Infiniti OCT 26, Mercedes JUL 26, Volvo JUL 26, Lexus JUN 26. Rechecked 2026-12-15: sheet still public (HTTP 200).",
   "notes": null
  },
  {
@@ -262,7 +262,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled. Texas Toyota, Oct 2026 tabs.",
+  "access_status": "Public, but not pulled. Texas Toyota, Oct 2026 tabs. Rechecked 2026-12-15: sheet still public (HTTP 200).",
   "notes": null
  },
  {
@@ -276,7 +276,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled. Mercedes, \"OCTOBER DEALS\".",
+  "access_status": "Public, but not pulled. Mercedes, \"OCTOBER DEALS\". Rechecked 2026-12-15: sheet still public (HTTP 200).",
   "notes": null
  },
  {
@@ -290,7 +290,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled. VIN-level Mercedes sheet, \"Oct 2026\" tab.",
+  "access_status": "Public, but not pulled. VIN-level Mercedes sheet, \"Oct 2026\" tab. Rechecked 2026-12-15: sheet still public (HTTP 200).",
   "notes": null
  },
  {
@@ -304,7 +304,7 @@
   "latest_thread_post_pt": null,
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but the sheet's first tab says these specials are no longer valid (they moved to a new platform). Not pulled.",
+  "access_status": "Public, but the sheet's first tab says these specials are no longer valid (they moved to a new platform). Not pulled. Rechecked 2026-12-15: sheet still public (HTTP 200).",
   "notes": null
  },
  {
@@ -318,7 +318,7 @@
   "latest_thread_post_pt": null,
   "contact": "rivian.com",
   "deals_pulled_all_deals_rows": 2,
-  "access_status": "Public manufacturer pages (fetched 2026-12-06)",
+  "access_status": "Public manufacturer pages (fetched 2026-12-15)",
   "notes": "Only the cheapest December offer per model is published (build.py cheapest_per_model): 2026 R1S Dual Standard and 2026 R1T Dual Standard, both $1,049/mo, $8,944 due at signing, 36 mo, 10k mi/yr, valid 12/1-12/31/2026, from rivian.com/offers/december-2026-leasing. Other example offers on that page and the expired November offers are not published. MSRP includes $1,895 destination."
  },
  {
