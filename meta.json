@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-15T13:07:35+00:00",
+ "updated_at": "2026-12-23T21:18:00+00:00",
  "data_month": "2026-12",
  "source": "Leasehackr broker public Google Sheets + manufacturer lease offer pages",
- "deal_count": 1274,
- "broker_count": 12,
+ "deal_count": 1351,
+ "broker_count": 13,
  "year_inferred_count": 90,
  "posted_date_min": "2026-03-11",
  "posted_date_max": "2026-12-15"

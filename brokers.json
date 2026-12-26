@@ -126,6 +126,20 @@
   "notes": "Monthly payment is pre-tax; NJ tax, inception fees and full MSDs are paid at signing. DAS ($) is the lease_das value inside each row's Leasehackr calculator link and includes refundable MSDs, so effective monthly is conservative. Rows whose payment is >$15 off, or whose term/miles/MSRP differ from, their own calculator link are rejected; inventory \"SOLD\" or \"NA\" (= none available) rejected. 63 rows parsed, 40 published."
  },
  {
+  "broker": "Infinite Auto Leasing",
+  "leasehackr_username": null,
+  "type": "Broker",
+  "region_states_served": null,
+  "forum_thread_url_s": null,
+  "spreadsheet_url": null,
+  "last_updated_per_sheet": "December 2026 New Car Specials (DECEMBER offer month); workbook last saved by broker 2026-12-23 9:12 AM PT; uploaded by Charles 2026-12-23",
+  "latest_thread_post_pt": null,
+  "contact": "Dmitry: Dmitry@infiniteleasing.com; 917-560-7473 (call or text)",
+  "deals_pulled_all_deals_rows": 77,
+  "access_status": "Broker spreadsheet (.xlsx) uploaded directly by Charles on 2026-12-23; not a Leasehackr forum sheet",
+  "notes": "December 2026 specials, all valid through 2026-12-31. Monthly payments exclude sales tax (sheet header; every row Tax / fees column says EXCLUDING TAX, although the payment column header reads Monthly payment + TAX). Due at signing as listed in the Due at signing + DMV column; sheet says standard due at signing = first payment, bank acquisition fee, DMV fees and applicable state sales tax. No MSRP column: MSRP blank on 73 rows; the 4 Mercedes-Benz demo rows (1 GLB 250, 3 GLE 350) carry the rounded MSRP from their note (DEMO CAR 52K MSRP etc.), flagged approximate. Loyalty required: 2026 Honda Accord LX, 2027 Honda CR-V LX AWD, 2027 Jeep Grand Cherokee Limited ($373 row), 2027 Ram 1500 Bighorn V8 ($505 row). Costco membership required: 2027 Volvo XC60 B5 Plus AWD, 2027 Volvo XC90 B5 Core AWD, 2026 VW Tiguan SE R-Line Black AWD. M BENZ normalized to Mercedes-Benz, VW to Volkswagen. Row 64 model spelling PAHTFINDER SV corrected to Pathfinder SV. Every row states a model year (2026 or 2027); none inferred. Region and broker fee not stated in the sheet. 77 of 77 rows published."
+ },
+ {
   "broker": "Other broker spreadsheets found on the forum (not in All Deals)",
   "leasehackr_username": null,
   "type": null,
@@ -328,11 +342,11 @@
   "region_states_served": "Tesla leasing states",
   "forum_thread_url_s": null,
   "spreadsheet_url": "https://www.tesla.com/model3/design?zip=95032 | https://www.tesla.com/modely/design?zip=95032",
-  "last_updated_per_sheet": "Design studio Lease tab, ZIP 95032 (Los Gatos, CA), seen 2026-12-06 11:45-11:55 AM PT",
+  "last_updated_per_sheet": "Design studio Lease tab, ZIP 95032 (Los Gatos, CA), rechecked 2026-12-15 ~7:00 AM PT",
   "latest_thread_post_pt": null,
   "contact": "tesla.com",
   "deals_pulled_all_deals_rows": 2,
-  "access_status": "Design studio Lease tab read for ZIP 95032 (tesla.com blocks automated fetches, so figures were captured from the browser view; no MSRP shown)",
-  "notes": "Two rows, the cheapest trim per model (build.py cheapest_per_model): 2026 Model 3 RWD $439/mo, $4,134 due at signing; 2026 Model Y RWD $499/mo, $4,195 due at signing (page total is $1 above $3,000 + first month + $695). Both 36 mo, 10k mi/yr, pre-tax. Factory-order quotes, not in-stock inventory; $395 disposition fee; $0.25/mi overage; $0-down option Model 3 $528/mo, Model Y $590/mo. MSRP left blank (not shown on the page, not looked up); model year not shown, 2026 assumed (year_inferred=true); no expiry date published."
+  "access_status": "Design studio Lease and Cash tabs read for ZIP 95032 in a browser on 2026-12-15 (tesla.com blocks automated fetches, so figures were captured from the browser view)",
+  "notes": "Two rows, the cheapest trim per model (build.py cheapest_per_model): 2026 Model 3 RWD $439/mo, $4,134 due at signing, vehicle price $36,990; 2026 Model Y RWD $499/mo, $4,194 due at signing, vehicle price $39,990. Both 36 mo, 10k mi/yr, $3,000 down, pre-tax. Factory-order quotes, not in-stock inventory; $395 disposition fee; $0.25/mi overage; $0-down option Model 3 $528/mo, Model Y $590/mo; purchase option Model 3 $23,412, Model Y $26,069. Vehicle price is from the design studio Cash tab (excludes tax/fees; destination not itemized). In-stock inventory demo cars were excluded because they are not available for the registration ZIP Code (Model Y inventory showed no cars). Model Y L Premium is cash purchase only ($63,990), no lease. Model year not shown, 2026 assumed (year_inferred=true); no expiry date published."
  }
 ]
