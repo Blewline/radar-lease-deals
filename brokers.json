@@ -6,11 +6,11 @@
   "region_states_served": "California (SoCal-based; NorCal & SoCal pricing on Mercedes tab)",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/739884 (SoCal November BMW)\nhttps://forum.leasehackr.com/t/680357 (Mercedes-Benz November)\nhttps://forum.leasehackr.com/t/783160 (Porsche)",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1a2LGPqckDi_qBiDVECBrroh5M2v5YcqrAIaFGN6Sl5U/edit",
-  "last_updated_per_sheet": "Per-tab (checked 2026-11-10): Mercedes \"11.8 updated\"; BMW \"11.2\"; Lexus \"10.13\"; Audi \"9.9\"; Porsche \"9.22\"; Hyundai \"8.21\"; Cadillac \"3.11\"; Toyota/VW/Kia undated",
-  "latest_thread_post_pt": "2026-11-08 (Mercedes November thread)",
+  "last_updated_per_sheet": "Checked 2027-01-01: Mercedes-Benz: 12.31 updated; BMW: 12.21 updated; Porsche: 12.1 updated; Lexus: 12.15 updated; Audi: 9.9 updated; Hyundai: 8.21 updated; Volkswagen; Toyota; Kia; Cadillac: 3.11 updated",
+  "latest_thread_post_pt": "2026-12-31",
   "contact": "Text 949-628-8888; info@neviewauto.com (SoCal Subaru/Porsche/MB tabs: Pete 626-927-6396, neviewauto@gmail.com)",
-  "deals_pulled_all_deals_rows": 135,
-  "access_status": "Accessible (public Google Sheet export)",
+  "deals_pulled_all_deals_rows": 154,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
   "notes": "Payments are pre-tax. MB pricing requires AAA/Sam's Club/Fleet; BMW requires loyalty. Skipped in All Deals: \"Copy of Audi\" (old 2024/25 blowout copy) and 3 SoCal tabs with a single row and no model name. MSRPs mostly shown as \"$51,xxx\" → lower-bound numeric. Nov 10: 30 rows whose tab gave no model year restored with an inferred year (Mercedes/Audi tabs: 2026 = the only year stated on those tabs; Kia: 2026 current model year), flagged year_inferred=true."
  },
  {
@@ -20,12 +20,12 @@
   "region_states_served": "California (SoCal & NorCal)",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/pmi-porsche-mercedes-range-rover-glb-199-c300-289-glc-489-gle-559-3-5k-das/559196\nhttps://forum.leasehackr.com/t/pmi-bmw-audi-a5-222-q5-399-x3-459-i4-529-3k-das-for-audi-3-5k-das-for-bmw/543300\nhttps://forum.leasehackr.com/t/pmi-lexus-toyota-nx-384-es-450-rx-477-tx-562-ux-453-3k-das/534682\nhttps://forum.leasehackr.com/t/pmi-hyundai-kona-185-santa-fe-275-palisade-260-palisade-hybrid-350-3k-das/534676\nhttps://forum.leasehackr.com/t/pmi-gmc-cadillac-buick-canyon-299-sierra-399-lyriq-525-5k-das/535347",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1lJp8CvddZHpt4iDFJGXCSHxvUqzDtWOqvrgCla5145Y/edit",
-  "last_updated_per_sheet": "No sheet-wide date. Section labels (2026-11-10): BMW \"NOVEMBER DEALS\", Lexus \"LEXUS (NOVEMBER DEALS)\"; Audi & Honda \"OCTOBER DEALS\"; Range Rover \"AUGUST DEALS\"; Toyota/Acura \"UNDER CONSTRUCTION\"",
-  "latest_thread_post_pt": "2026-11-09",
+  "last_updated_per_sheet": "Checked 2027-01-01: Mercedes (SoCal): C-CLASS DEALS; DECEMBER DEALS; Mercedes (NorCal): C Class DEALS; BMW: X1 DEALS; DECEMBER DEALS; Audi: DECEMBER DEALS; Volvo: DECEMBER VOLVO; ToyotaLexus: LEXUS (DECEMBER DEALS); HondaAcura: DECEMBER DEALS (NO LOYALTY ADDS ~$15/MO); MazdaSubaru: DECEMBER DEALS; HyundaiGenesis: DECEMBER DEALS; Range Rover: DECEMBER DEALS; Chevy; Kia",
+  "latest_thread_post_pt": "2026-12-30",
   "contact": "Text 949-736-3296 (also 858-568-2344); sales@platinummotorsimports.com",
-  "deals_pulled_all_deals_rows": 386,
-  "access_status": "Accessible (public Google Sheet export)",
-  "notes": "\"PMI DEALS MASTER SPREADSHEET\". Payments + tax; broker/service fee listed per unit. MSRP shown as \"(52k)\" -> rounded numeric. posted_date = section month label (YYYY-MM) when present, else PMI's latest post in the matching brand thread. Escalade IQL \"$2.,245\" (malformed in sheet) and Colorado \"$7,000 One Pay\" are not published. Nov 10: 28 no-year rows restored, year_inferred=true (Cadillac 2027 = only year stated on that tab; NorCal EQ fleet, Kia, GMC: 2026 current model year)."
+  "deals_pulled_all_deals_rows": 275,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
+  "notes": "\"PMI DEALS MASTER SPREADSHEET\". Payments + tax; broker/service fee listed per unit. MSRP shown as \"(52k)\" -> rounded numeric. posted_date = section month label (YYYY-MM) when present, else PMI's latest post in the matching brand thread. Escalade IQL \"$2.,245\" (malformed in sheet) and Colorado \"$7,000 One Pay\" are not published. Nov 10: 28 no-year rows restored, year_inferred=true (Cadillac 2027 = only year stated on that tab; NorCal EQ fleet, Kia, GMC: 2026 current model year).; Jan 1, 2027: Cadillac and GMC sections labeled OCTOBER excluded as stale."
  },
  {
   "broker": "Lease Wizards (Lease.Wiz)",
@@ -34,11 +34,11 @@
   "region_states_served": "NY, NJ, CT, PA, RI, DE, FL (home delivery); threads tagged nationwide",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/726323 (November Economy)\nhttps://forum.leasehackr.com/t/742352 (Luxury November)",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/17XIc0WpYVeQ5noZ66pkJrPoIYMXQ92cjj43yvMOOBv4/edit",
-  "last_updated_per_sheet": "Per-tab \"UPDATED\" stamps (2026-11-10): 11/04 on most tabs; Audi 10/04; Lexus & CJDR 10/07",
-  "latest_thread_post_pt": "2026-11-05",
+  "last_updated_per_sheet": "Checked 2027-01-01: CPODEMOSPECIALS: UPDATED: 12/04; Acura: UPDATED: 12/3; Mazda: UPDATED: 12/03; Hyundai: UPDATED: 12/03; Nissan: UPDATED: 12/03; Volkswagen: UPDATED: 12/04; Honda: UPDATED: 12/05; Infiniti: UPDATED: 12/05; KIA: UPDATED: 12/04; Genesis: UPDATED: 12/05; Volvo: UPDATED:11/05; Audi: UPDATED: 10/04; CJDR: UPDATED: 10/07; LEXUS: UPDATED:10/07",
+  "latest_thread_post_pt": "2026-12-22",
   "contact": "Text (929) 414-9013; Mike@theleasewiz.com; WhatsApp + inquiry form linked in sheet",
-  "deals_pulled_all_deals_rows": 143,
-  "access_status": "Accessible (public Google Sheet export)",
+  "deals_pulled_all_deals_rows": 168,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
   "notes": "DAS column mostly reads \"Tax, Title, & License\" or \"INCEPTIONS\" (no $ figure), so effective monthly is not computed. Quotes assume top-tier credit with all rebates excl. affinity. Mercedes and Land Rover tabs list MSRP/term only (no payments)."
  },
  {
@@ -48,12 +48,12 @@
   "region_states_served": "NY, NJ, CT, PA (limited out-of-state shipping)",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/bmw-26-loaners-19-530xi-for-487-mth-inception-27-i5-14-27-x5-order-10-x1-x3-3-5-13-m440xi-15-off/124581\nhttps://forum.leasehackr.com/t/hns-mercedes-loaner-2026-gle-350-19-2-off-634-mth-inceptions-das-or-783-mth-with-783-das-for-24-10k-in-nj/503801\nhttps://forum.leasehackr.com/t/hn308s-review-brokering-bmw-infiniti-lexus-in-ny-nj-ct-pa-with-limited-out-of-state-shipping-for-bmw/139551",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1wj42phKxrEIMgMo8BPqsweSq0zwZR-gA6e2IK3Cy4JY/edit",
-  "last_updated_per_sheet": "New BMW tab: \"NOV 2026\"; Loaner BMW: \"OCT 2026\"; Mercedes & Cadillac tabs: \"Aug 2026\"; Lexus: \"Jul 2024\" (skipped)",
-  "latest_thread_post_pt": "2026-11-10",
+  "last_updated_per_sheet": "Checked 2027-01-01: New BMW: HN308's DEC 2026 DEALS; Loaner BMW: HN308's DEC 2026 BMW DEALS",
+  "latest_thread_post_pt": "2026-12-28",
   "contact": "Text 201-754-8047 or Leasehackr PM",
-  "deals_pulled_all_deals_rows": 27,
-  "access_status": "Accessible (public Google Sheet export, even though the forum preview says \"This Sheet is private\")",
-  "notes": "DAS taken from the \"lease_das\" value inside each row's Leasehackr calculator link (tax & fees upfront); blank where no link. Broker fees $650–$1,499. Skipped in All Deals: \"Sold\" history tab, old \" Loaner cars\" tab, Jul-2024 Lexus tab. Many Mercedes rows are marked SOLD (kept, filter on status)."
+  "deals_pulled_all_deals_rows": 21,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01; forum preview previously said private)",
+  "notes": "DAS taken from the \"lease_das\" value inside each row's Leasehackr calculator link (tax & fees upfront); blank where no link. Broker fees $650–$1,499. Skipped in All Deals: \"Sold\" history tab, old \" Loaner cars\" tab, Jul-2024 Lexus tab. Many Mercedes rows are marked SOLD (kept, filter on status).; Jan 1, 2027: August 2026 Cadillac and Loaner Mercedes tabs excluded as stale; SOLD markers in the separate Loaner BMW column are now rejected."
  },
  {
   "broker": "Lightning Auto",
@@ -62,11 +62,11 @@
   "region_states_served": "East Coast (free delivery); thread tags NY, NJ, CT, PA, VA, MD, NC",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/lightning-auto-november-2026-ford-cdjr-mazda-mercedes-benz-deals-free-delivery-tremor-firesale/616669",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1pq7luu8sK1-BB63sKdiGzEnNta-qvxMjjdNhnmL5m3c/edit",
-  "last_updated_per_sheet": "Ford, CDJR & Mazda tabs: \"November 2026\"",
-  "latest_thread_post_pt": "2026-11-07",
+  "last_updated_per_sheet": "Checked 2027-01-01: Fords East Coast: December 2026 Ford; CDJR East Coast: December 2026 CDJR; Mazda EastCoast: December 2026 Mazda",
+  "latest_thread_post_pt": "2026-12-11",
   "contact": "Text 929-737-9339",
   "deals_pulled_all_deals_rows": 58,
-  "access_status": "Accessible (public Google Sheet export)",
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
   "notes": "$499 broker fee. DAS = \"1st Month + TTL\". Each 36-mo and 48-mo figure is its own row. Sheet disclaimer: advertised pricing is an estimate. No mileage stated in sheet. Several Mazda 48-mo cells read \"473/M\" (same value as a CDJR cell), which looks like a carry-over in the sheet; verify before using."
  },
  {
@@ -76,12 +76,12 @@
   "region_states_served": "Cumming, GA; ships nationwide",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/750114 (Genesis November)\nhttps://forum.leasehackr.com/t/786814 (Hyundai)",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1pRCqr7-fkwZagi2lBZdTTPTW-sPleLBa3buUK8BRlVI/edit (Genesis)  |  https://docs.google.com/spreadsheets/d/1iqg9AjbPU1oPn-KUFsGUDq5om87-RFXKyO7j9Cl4Ns0/edit (Hyundai)",
-  "last_updated_per_sheet": "Genesis tabs \"DECEMBER - NEW/LOANERS\"; Hyundai tabs \"NOVEMBER - NEW/LOANERS\" (sheet \"Last synced: Dec 6, 2026 7:30 AM EST\")",
-  "latest_thread_post_pt": "2026-11-06",
+  "last_updated_per_sheet": "Checked 2027-01-01: Genesis: DECEMBER - NEW: DECEMBER - NEW; Genesis: DECEMBER - LOANERS: DECEMBER - LOANERS",
+  "latest_thread_post_pt": "2026-12-22",
   "contact": "DM, call (no texts) Aaron 470-789-6702, or amasih@genesisofcumming.com",
-  "deals_pulled_all_deals_rows": 105,
-  "access_status": "Accessible (public Google Sheet export)",
-  "notes": "Payments + tax, 1st payment due at signing for GA. Genesis new-car and all Hyundai rows list no model year in the sheet, so they are not published (year is never inferred). Struck-through old loaner prices are ignored. Nov 10: sheets state no model year; 44 rows restored as 2026 (current model year for the November sheets), year_inferred=true. Dec 6: Genesis NEW tab now has a Year column and two payment columns (\"Pmt w/ Conquest\", \"Pmt w/ Loyalty\"; every deal needs loyalty OR conquest); the higher of the two is published and both appear in notes."
+  "deals_pulled_all_deals_rows": 85,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
+  "notes": "Payments + tax, 1st payment due at signing for GA. Genesis new-car and all Hyundai rows list no model year in the sheet, so they are not published (year is never inferred). Struck-through old loaner prices are ignored. Nov 10: sheets state no model year; 44 rows restored as 2026 (current model year for the November sheets), year_inferred=true. Dec 6: Genesis NEW tab now has a Year column and two payment columns (\"Pmt w/ Conquest\", \"Pmt w/ Loyalty\"; every deal needs loyalty OR conquest); the higher of the two is published and both appear in notes.; Jan 1, 2027: Hyundai tabs are still labeled NOVEMBER and were excluded as stale."
  },
  {
   "broker": "Autologicx",
@@ -90,11 +90,11 @@
   "region_states_served": "NY, NJ, CT, PA",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/740865 (Porsche/BMW/Genesis/Range Rover/Cadillac)\nhttps://forum.leasehackr.com/t/727868 (Acura/Honda/Ford/Chevy/Subaru/VW)\nhttps://forum.leasehackr.com/t/679279 (Hyundai/Kia/Toyota/Nissan/Infiniti/CJDR)",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/19jME1kTUMUYJx4947tyakOnLaW1eiqs_9drERSNiSuA/edit",
-  "last_updated_per_sheet": "Per-tab status (2026-12-06): tabs marked \"UPDATED\" published; tabs marked \"PENDING UPDATES\"/\"UPDATES PENDING\"/month-old pricing pending are rejected as not current",
-  "latest_thread_post_pt": "2026-11-10",
+  "last_updated_per_sheet": "Checked 2027-01-01: ACURA: UPDATED; CADILLAC: UPDATED; FORD: UPDATED; GENESIS-2027: UPDATED; HONDA: UPDATED; HYUNDAI: UPDATED; INFINITI: UPDATED; KIA: UPDATED; MAZDA: UPDATED; NISSAN: UPDATED; TOYOTA: UPDATED; VW: UPDATED; VOLVO",
+  "latest_thread_post_pt": "2026-12-31",
   "contact": "Leasehackr PM Autologicx; inquiry form linked on each tab",
-  "deals_pulled_all_deals_rows": 195,
-  "access_status": "Accessible (public Google Sheet export). Dec 6, 2026: the previous sheet (1r0zVg09NP0GomWbGfsspF7MMWMz6corfhlWnRRzV7RQ) now requires sign-in (HTTP 401); Autologicx's Dec 5 \"DECEMBER PRICING IS LIVE\" thread posts link the new sheet above, which is what is used.",
+  "deals_pulled_all_deals_rows": 241,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
   "notes": "Payments mostly include NY tax & fees (\"w/Tax\" column used when present; otherwise \"Monthly Pmt\" as listed or pre-tax, see payment_basis). DAS often \"only 1st month\". $399-$799 concierge fee. The sheet has find/replace damage (\"39\" became \"39Mo/10K\", e.g. \"$39Mo/10K9\"): any row with a damaged payment/MSRP/DAS/term cell is rejected; a damaged concierge-fee cell only blanks the fee. Also rejected: rows whose term text and Mileage column disagree, rows that disagree with their own calculator link, rows pasted from another brand (e.g. Mazda CX-50 on the Audi tab). 494 rows parsed, 331 published. Ford/Subaru/some Nissan/Toyota rows state no model year: 45 published with inferred year (2026, or 2025 from a \"25 Sentra\"-style section label), year_inferred=true. Dec 6: new sheet id (see access_status)."
  },
  {
@@ -104,11 +104,11 @@
   "region_states_served": "NY, NJ, PA, CT",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/182311 (Audi)\nhttps://forum.leasehackr.com/t/173082 (BMW)",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1pWmLMPm_ICRZKMmvsTrm8RwPzeztfPb0owTvbdoWmZk/edit",
-  "last_updated_per_sheet": "Tabs \"Audi NOV\", \"BMW NOV\", \"Mercedes Benz NOV\", \"Volvo OCT\"; stale: \"Lexus JAN\", \"Porsche SEPT\", \"Polestar JULY\", \"Volvo One off JUNE\" (rejected)",
-  "latest_thread_post_pt": "2026-11-05",
+  "last_updated_per_sheet": "Checked 2027-01-01: Audi DEC; BMW DEC; Mercedes Benz DEC; Volvo DEC; LEXUS DEC",
+  "latest_thread_post_pt": "2026-12-29",
   "contact": "PM \"Nyclife\" on Leasehackr (name, zip, mileage, model)",
-  "deals_pulled_all_deals_rows": 74,
-  "access_status": "Accessible (public Google Sheet export)",
+  "deals_pulled_all_deals_rows": 76,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
   "notes": "Payments are pre-tax (\"Monthly Before Tax\"); broker fee ($499-$1,099) not included in payment. No DAS stated, so effective monthly is blank. BMW NOV: the \"Loyalty Incl\" column is published (sheet says loyalty is included in each deal); corporate and non-loyalty prices are in notes; the extra unlabeled \"Loyalty\" column is ignored. MSRPs are rounded by the broker; rows more than 3% off their own calculator link are rejected. BMW DEMOS / Land Rover tabs list 2022-2023 cars (rejected by year rule). 162 rows parsed, 60 published."
  },
  {
@@ -118,11 +118,11 @@
   "region_states_served": "NY, NJ, CT (local delivery); ships nationwide",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/285143 (Volvo)\nhttps://forum.leasehackr.com/t/357222 (Infiniti)",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRe2KLm9TyQp-qMs6q4y-jEcJUkGjB5zXMF3D6-fn-3EwpL3RCGyivvX1SmT8KXtuWge3fjYoreGI_9/pubhtml",
-  "last_updated_per_sheet": "Tabs \"VOLVO NOV\", \"INFINITI NOV\", \"MAZDA OCT\"; \"BENZ JUNE\" stale (rejected); tabs marked NOT IN USE skipped",
-  "latest_thread_post_pt": "2026-11-10",
+  "last_updated_per_sheet": "Checked 2027-01-01: VOLVO DEC; MAZDA DEC; INFINITI DEC; NISSAN DEC",
+  "latest_thread_post_pt": "2026-12-30",
   "contact": "Leasehackr PM stellarauto",
-  "deals_pulled_all_deals_rows": 107,
-  "access_status": "Accessible (published-to-web Google Sheet, xlsx export)",
+  "deals_pulled_all_deals_rows": 100,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
   "notes": "Monthly payment is pre-tax; NJ tax, inception fees and full MSDs are paid at signing. DAS ($) is the lease_das value inside each row's Leasehackr calculator link and includes refundable MSDs, so effective monthly is conservative. Rows whose payment is >$15 off, or whose term/miles/MSRP differ from, their own calculator link are rejected; inventory \"SOLD\" or \"NA\" (= none available) rejected. 63 rows parsed, 40 published."
  },
  {
@@ -135,9 +135,23 @@
   "last_updated_per_sheet": "December 2026 New Car Specials (DECEMBER offer month); workbook last saved by broker 2026-12-23 9:12 AM PT; uploaded by Charles 2026-12-23",
   "latest_thread_post_pt": null,
   "contact": "Dmitry: Dmitry@infiniteleasing.com; 917-560-7473 (call or text)",
-  "deals_pulled_all_deals_rows": 77,
-  "access_status": "Broker spreadsheet (.xlsx) uploaded directly by Charles on 2026-12-23; not a Leasehackr forum sheet",
+  "deals_pulled_all_deals_rows": 0,
+  "access_status": "Broker spreadsheet (.xlsx) uploaded directly by Charles on 2026-12-23; not a Leasehackr forum sheet. No newer file available on 2027-01-01; all 77 December deals expired 2026-12-31 and were rejected.",
   "notes": "December 2026 specials, all valid through 2026-12-31. Monthly payments exclude sales tax (sheet header; every row Tax / fees column says EXCLUDING TAX, although the payment column header reads Monthly payment + TAX). Due at signing as listed in the Due at signing + DMV column; sheet says standard due at signing = first payment, bank acquisition fee, DMV fees and applicable state sales tax. No MSRP column: MSRP blank on 73 rows; the 4 Mercedes-Benz demo rows (1 GLB 250, 3 GLE 350) carry the rounded MSRP from their note (DEMO CAR 52K MSRP etc.), flagged approximate. Loyalty required: 2026 Honda Accord LX, 2027 Honda CR-V LX AWD, 2027 Jeep Grand Cherokee Limited ($373 row), 2027 Ram 1500 Bighorn V8 ($505 row). Costco membership required: 2027 Volvo XC60 B5 Plus AWD, 2027 Volvo XC90 B5 Core AWD, 2026 VW Tiguan SE R-Line Black AWD. M BENZ normalized to Mercedes-Benz, VW to Volkswagen. Row 64 model spelling PAHTFINDER SV corrected to Pathfinder SV. Every row states a model year (2026 or 2027); none inferred. Region and broker fee not stated in the sheet. 77 of 77 rows published."
+ },
+ {
+  "broker": "GoldenRocksAuto",
+  "leasehackr_username": "GoldenRocksAuto",
+  "type": "Broker",
+  "region_states_served": "California (SoCal pickup; NorCal delivery available)",
+  "forum_thread_url_s": "https://forum.leasehackr.com/t/694940",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1UuxVdiSiUPN1BQPehj2xET_0G-XZmPIE/edit",
+  "last_updated_per_sheet": "Checked 2027-01-01: Mercedes: Dec. Mercedes Lease Deal; Porshce: Dec. Porshce  Lease Deal",
+  "latest_thread_post_pt": "2026-12-31",
+  "contact": "Mike: 626-788-0139",
+  "deals_pulled_all_deals_rows": 28,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
+  "notes": "Discovered on the Leasehackr forum on 2027-01-01. December 2026 Mercedes and Porsche tabs published; November 2026 Lexus tab excluded as stale; hidden tabs not pulled."
  },
  {
   "broker": "Other broker spreadsheets found on the forum (not in All Deals)",
@@ -163,8 +177,8 @@
   "last_updated_per_sheet": null,
   "latest_thread_post_pt": null,
   "contact": null,
-  "deals_pulled_all_deals_rows": "0",
-  "access_status": "Access Status / Reason",
+  "deals_pulled_all_deals_rows": 0,
+  "access_status": "Accessible (public Google Sheet export, rechecked 2027-01-01)",
   "notes": null
  },
  {
@@ -175,10 +189,10 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/chrome-stallions-bmw-audi-a5-179-q5-339-3k-330i-359-x5phev-799-x7-959-3-5k/759812",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1U4geBMAarKoJse6JEFSZN6k9uFlL6wSDDI-uWMmCxPw",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-30",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: Google returned HTTP 401 (sheet requires sign-in / not shared publicly). Also linked from Mercedes (759811), Exotics (770167), Toy/Lex/Volvo/Cady (759814) threads.",
+  "access_status": "Rechecked 2027-01-01: HTTP 401 (private). No replacement public sheet found in the checked forum threads.",
   "notes": null
  },
  {
@@ -189,10 +203,10 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/v-auto-november-lexus-rx-and-tx-deals-are-wild-lexus-honda-acura-toyota-mazda/726258",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1tpbEYbGdNiVFSQaPq7E5KQuNbsNoUtalUGS7NUmi2WE",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-29",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private). Also in Hyundai (685828), Audi/BMW (760464), CDJR/GM (685946) threads.",
+  "access_status": "Rechecked 2027-01-01: HTTP 401 (private). No replacement public sheet found in the checked forum threads.",
   "notes": null
  },
  {
@@ -203,10 +217,10 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/gcauto-south-hyundai-infiniti-mazda-palisade-215-ioniq-9-452-w-3-5k-qx60-14-5-off-qx80-15-off/512257",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1pi5Fwx_pwxiyVwa9Aq_2FXTMPJATvZoAryyA7z2dEUM  and  https://docs.google.com/spreadsheets/d/1yV1ZDbK7771twW74_2LCxwSI8HAnfuTExsfWmS1Gd1Y",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-31",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: both sheets HTTP 401 (private). Regional threads: South, Midwest, Northeast (e.g. 603936, 605426, 612936).",
+  "access_status": "Rechecked 2027-01-01: both sheets HTTP 401 (private). No replacement public sheet found in the checked forum threads.",
   "notes": null
  },
  {
@@ -217,10 +231,10 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/ccab-southeast-november-bmw-specials-we-wont-be-beat/678756",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1fLi1agJpB2IgE0vaZ51hVvtsxoKLshCezdbOjhWGya8",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-29",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private). Southeast/FL BMW, Mercedes (679276), Genesis/Lexus (681054).",
+  "access_status": "Rechecked 2027-01-01: HTTP 401 (private). No replacement public sheet found in the checked forum threads.",
   "notes": null
  },
  {
@@ -231,10 +245,10 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/offstickerprice-com-huge-savings-volvo-1500-f-f-rebates-responsive-friendly-service/232941",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1DuEywuy1PFwI30nnPCGNCQ8Fvdn8zQyTlY69dhxfVNQ  and  https://docs.google.com/spreadsheets/d/1OevogzJhdMoL5s4-blnMfm6gHXf8LCPzQvZPX5lKKTY",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-15",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private).",
+  "access_status": "Rechecked 2027-01-01: both sheets HTTP 401 (private). No replacement public sheet found; an additional old link from 2020 also returned HTTP 401.",
   "notes": null
  },
  {
@@ -245,38 +259,38 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/cmg-s-hyundai-kia-genesis-november-deals-coming-palisade-sel-199-tax-3k-das/555532",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1SxuAURCbYdFzsqPFaYU5JhCKyN12D8x3U7lBvQ1TNFM  and  https://docs.google.com/spreadsheets/d/1NaDPjqZjNRXKjdm1ytiQA-bVwo8suwcSd0rKj5vconQ",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-30",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Rechecked 2026-12-15: still HTTP 401 (private). Not accessible: HTTP 401 (private). BMW/Audi/MBZ thread 555387, Cadillac/Porsche 606194.",
+  "access_status": "Rechecked 2027-01-01: both sheets HTTP 401 (private). No replacement public sheet found in the checked forum threads.",
   "notes": null
  },
  {
   "broker": "Ankit's (360auto)",
   "leasehackr_username": "360auto",
-  "type": null,
+  "type": "Broker",
   "region_states_served": null,
   "forum_thread_url_s": "https://forum.leasehackr.com/t/ankits-2027-infiniti-qx-60-7-passenger-qx-65-5-passenger-best-value-suv-13-off-msrp/708118",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/18vzkOQ08YnC_fuhMF1uJ9PpZrmVM-LpIFYb9BZ6nxNo",
-  "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "last_updated_per_sheet": "Checked 2027-01-01: Infiniti DEC 26: LAST UPDATE AS OF DEC 3, 2026; Lexus DEC 26: LAST UPDATE AS OF DEC 4, 2026",
+  "latest_thread_post_pt": "2026-12-04",
   "contact": null,
-  "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled (not added in this pass). Tabs: Infiniti OCT 26, Mercedes JUL 26, Volvo JUL 26, Lexus JUN 26. Rechecked 2026-12-15: sheet still public (HTTP 200).",
+  "deals_pulled_all_deals_rows": 20,
+  "access_status": "Public Google Sheet. Jan 1, 2027: included December 2026 Infiniti and Lexus tabs; November 2026 Mercedes and BMW and July 2026 Volvo tabs excluded as stale.",
   "notes": null
  },
  {
   "broker": "MHR Auto Group",
   "leasehackr_username": "MHRAutoGroup",
-  "type": null,
-  "region_states_served": null,
+  "type": "Broker",
+  "region_states_served": "Texas only",
   "forum_thread_url_s": "https://forum.leasehackr.com/t/mhr-auto-group-october-2026-texas-toyota-lease-deals/781635",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1tE7OOOXMo7IkFde1-YCHNId2K_ejULHxmuY0z9kupAI",
-  "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "last_updated_per_sheet": "Checked 2027-01-01: DEC 2026 SPECIALS",
+  "latest_thread_post_pt": "2026-12-31",
   "contact": null,
-  "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled. Texas Toyota, Oct 2026 tabs. Rechecked 2026-12-15: sheet still public (HTTP 200).",
+  "deals_pulled_all_deals_rows": 15,
+  "access_status": "Public Google Sheet. Jan 1, 2027: included December 2026 Texas monthly lease deals; one-pay leases and rows without a monthly payment excluded.",
   "notes": null
  },
  {
@@ -287,24 +301,24 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/autoaction-mercedes-365-mo-demo-c300-285-mo-new-gla-ttl-2026-demo-unicorn-blowout/357326",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1Zv8gTBZJtg81DqDxe0y-apsny7ppZUV2U1XuOaq3RO0",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-20",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled. Mercedes, \"OCTOBER DEALS\". Rechecked 2026-12-15: sheet still public (HTTP 200).",
+  "access_status": "Public (HTTP 200 on 2027-01-01), but not published: the sheet is labeled NOVEMBER DEALS - LIVE!, older than the pipeline's previous-month allowance.",
   "notes": null
  },
  {
   "broker": "BENZORNOTHING",
   "leasehackr_username": "BENZORNOTHING",
-  "type": null,
+  "type": "Broker",
   "region_states_served": null,
   "forum_thread_url_s": "https://forum.leasehackr.com/t/mercedes-benz-specific-thread-lease-specials-all-of-usa/480795",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1KAhpGxs0tigXOOaACcDOay_GzD62m0Jauo1r7v70G0U",
-  "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "last_updated_per_sheet": "Checked 2027-01-01: December 2026",
+  "latest_thread_post_pt": "2026-12-27",
   "contact": null,
-  "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but not pulled. VIN-level Mercedes sheet, \"Oct 2026\" tab. Rechecked 2026-12-15: sheet still public (HTTP 200).",
+  "deals_pulled_all_deals_rows": 69,
+  "access_status": "Public Google Sheet. Jan 1, 2027: included unsold vehicles from the December 2026 tab whose lease figures agree with their calculator links; sold vehicles excluded. Model codes and the sheet's WORKING flag are recorded as listed.",
   "notes": null
  },
  {
@@ -315,10 +329,10 @@
   "forum_thread_url_s": "https://forum.leasehackr.com/t/auto-ninjas-october-toyota-lexus-honda-acura-deals-local-to-nyc-up-to-10-off-lexus-honda-cheap-mdx/480962",
   "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1QQIOtFYJTuCwfvjUZHgUw9Xy6rs-0K51Ld1apwqBius",
   "last_updated_per_sheet": null,
-  "latest_thread_post_pt": null,
+  "latest_thread_post_pt": "2026-12-24",
   "contact": null,
   "deals_pulled_all_deals_rows": 0,
-  "access_status": "Public, but the sheet's first tab says these specials are no longer valid (they moved to a new platform). Not pulled. Rechecked 2026-12-15: sheet still public (HTTP 200).",
+  "access_status": "Public (HTTP 200 on 2027-01-01), but not published: first tab says THESE SPECIALS ARE NO LONGER ACTIVE and the other tabs show old pricing.",
   "notes": null
  },
  {
@@ -327,26 +341,26 @@
   "type": "Manufacturer (direct)",
   "region_states_served": "Rivian leasing states",
   "forum_thread_url_s": null,
-  "spreadsheet_url": "https://rivian.com/offers/december-2026-leasing | https://rivian.com/r1s | https://rivian.com/r1t",
-  "last_updated_per_sheet": "Example offers valid 12/1/2026-12/31/2026 (36 mo, 10k mi/yr)",
+  "spreadsheet_url": "https://rivian.com/r1s | https://rivian.com/r1t",
+  "last_updated_per_sheet": "Example offers valid 12/23/2026-1/4/2027 (36 mo, 10k mi/yr)",
   "latest_thread_post_pt": null,
   "contact": "rivian.com",
   "deals_pulled_all_deals_rows": 2,
-  "access_status": "Public manufacturer pages (fetched 2026-12-15)",
-  "notes": "Only the cheapest December offer per model is published (build.py cheapest_per_model): 2026 R1S Dual Standard and 2026 R1T Dual Standard, both $1,049/mo, $8,944 due at signing, 36 mo, 10k mi/yr, valid 12/1-12/31/2026, from rivian.com/offers/december-2026-leasing. Other example offers on that page and the expired November offers are not published. MSRP includes $1,895 destination."
+  "access_status": "Public manufacturer pages (fetched 2027-01-01)",
+  "notes": "Only the cheapest offer per model is published (build.py cheapest_per_model): 2027 R1T Premium $1,199/mo, $9,094 due at signing; 2027 R1S Premium $1,209/mo, $9,104 due at signing. Both 36 mo, 10k mi/yr, valid 12/23/2026-1/4/2027. MSRP includes $1,895 destination."
  },
  {
   "broker": "Tesla (manufacturer)",
   "leasehackr_username": null,
   "type": "Manufacturer (direct)",
-  "region_states_served": "Tesla leasing states",
+  "region_states_served": "Delivery: Ashburn, VA, 20149",
   "forum_thread_url_s": null,
   "spreadsheet_url": "https://www.tesla.com/model3/design?zip=95032 | https://www.tesla.com/modely/design?zip=95032",
-  "last_updated_per_sheet": "Design studio Lease tab, ZIP 95032 (Los Gatos, CA), rechecked 2026-12-15 ~7:00 AM PT",
+  "last_updated_per_sheet": "Design studio Lease tab checked 2027-01-01; Delivery displayed as Ashburn, VA, 20149 (36 mo, 10k mi/yr)",
   "latest_thread_post_pt": null,
   "contact": "tesla.com",
   "deals_pulled_all_deals_rows": 2,
-  "access_status": "Design studio Lease and Cash tabs read for ZIP 95032 in a browser on 2026-12-15 (tesla.com blocks automated fetches, so figures were captured from the browser view)",
-  "notes": "Two rows, the cheapest trim per model (build.py cheapest_per_model): 2026 Model 3 RWD $439/mo, $4,134 due at signing, vehicle price $36,990; 2026 Model Y RWD $499/mo, $4,194 due at signing, vehicle price $39,990. Both 36 mo, 10k mi/yr, $3,000 down, pre-tax. Factory-order quotes, not in-stock inventory; $395 disposition fee; $0.25/mi overage; $0-down option Model 3 $528/mo, Model Y $590/mo; purchase option Model 3 $23,412, Model Y $26,069. Vehicle price is from the design studio Cash tab (excludes tax/fees; destination not itemized). In-stock inventory demo cars were excluded because they are not available for the registration ZIP Code (Model Y inventory showed no cars). Model Y L Premium is cash purchase only ($63,990), no lease. Model year not shown, 2026 assumed (year_inferred=true); no expiry date published."
+  "access_status": "Public manufacturer pages (Model 3 and Model Y design studio Lease tabs read in a browser on 2027-01-01)",
+  "notes": "Only the cheapest offer per model is published (build.py cheapest_per_model): Model 3 Rear-Wheel Drive $439/mo, $4,134 due at delivery; Model Y Rear-Wheel Drive $499/mo, $4,194 due at delivery per the itemized breakdown (the Due at Delivery field displayed $4,195). Both $3,000 down, 36 mo, 10k mi/yr, excluding taxes and fees. The loaded URLs contained zip=95032, but both pages displayed Delivery as \"Ashburn, VA, 20149\". MSRP was not shown and is blank. Model year was not shown; 2027 inferred as the current model year for 2027-01 (year_inferred=true). No lease expiration date was recorded."
  }
 ]
