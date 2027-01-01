@@ -205,6 +205,9 @@ def p_alx(wb):
                 m = MSRP_XXX.match(ms)
                 if CORRUPT.search(ms): flags.append(f'corrupted MSRP cell "{ms}" in source sheet (not guessed)')
                 elif m: msrp, approx, lb = int(m.group(1)) * 1000, 'Y (lower bound, "xxx" in sheet)', True
+                elif re.fullmatch(r'\$?\s*(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?', ms):
+                    # Exact MSRP written as well-formed text, e.g. '$41,495'.
+                    msrp, approx = int(round(float(ms.replace('$', '').replace(',', '').strip()))), 'N'
                 else: flags.append(f'malformed MSRP "{ms}" in source sheet (not guessed)')
             # term / miles
             tt = b.cell_str(g('term')) or ''; term = miles = None

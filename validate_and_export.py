@@ -25,6 +25,7 @@ KEYS = ['broker','lh_username','source_tab','tab_updated_per_sheet','unit_type_s
         'effective_monthly_usd','effective_monthly_incl_broker_fee_usd','pct_of_msrp_payment_msrp','spreadsheet_url',
         'posted_date','expires','source_url','year_inferred']
 COL2KEY = dict(zip(COLS, KEYS))
+VALIDATION_TODAY = None
 INTS = {'year','msrp_usd','das_usd','term_mo','miles_yr'}
 # posted_date / expires: ISO 'YYYY-MM-DD', or 'YYYY-MM' when the source only names the month; null if unknown
 NUMS = INTS | {'monthly_payment_usd','effective_monthly_usd','effective_monthly_incl_broker_fee_usd','pct_of_msrp_payment_msrp'}
@@ -96,7 +97,7 @@ def reasons(r):
         out.append(mk.strip())
     if m and mi and m == mi: out.append(f'MSRP {m} equals miles/yr {mi} (MSRP/mileage columns confused)')
     if re.search(r'\bpending\b', r['tab_updated_per_sheet'] or '', re.I): out.append('broker marks tab pricing as pending')
-    today = datetime.date.today().isoformat()
+    today = (VALIDATION_TODAY or datetime.date.today()).isoformat()
     for k in ('posted_date', 'expires'):
         v = r.get(k)
         if v is not None and not re.fullmatch(r'20\d\d-\d\d(-\d\d)?', str(v)): out.append(f'{k} "{v}" not ISO')
@@ -121,8 +122,11 @@ def main():
     ap.add_argument('--xlsx', default='/workspace/leasehackr_broker_master.xlsx')
     ap.add_argument('--json'); ap.add_argument('--out', default=here)
     ap.add_argument('--write-xlsx', action='store_true')
+    ap.add_argument('--today', help='YYYY-MM-DD validation date (default: today)')
     ap.add_argument('--data-month', help="YYYY-MM written to meta.json (default: current month)")
     a = ap.parse_args()
+    global VALIDATION_TODAY
+    VALIDATION_TODAY = datetime.date.fromisoformat(a.today) if a.today else None
     rows = load(a)
     fixes = {i: clean(r) for i, r in enumerate(rows)}
     rej = {}

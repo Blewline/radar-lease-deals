@@ -14,6 +14,7 @@ import argparse, datetime, json, os, re, subprocess, sys, urllib.parse
 import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import parsers_extra
+import parsers_additional
 
 TODAY = datetime.date.today()  # overridden by --today
 SHEETS = {
@@ -22,9 +23,15 @@ SHEETS = {
     'lig': '1pq7luu8sK1-BB63sKdiGzEnNta-qvxMjjdNhnmL5m3c', 'gen': '1pRCqr7-fkwZagi2lBZdTTPTW-sPleLBa3buUK8BRlVI',
     'hyu': '1iqg9AjbPU1oPn-KUFsGUDq5om87-RFXKyO7j9Cl4Ns0',
     'alx': '19jME1kTUMUYJx4947tyakOnLaW1eiqs_9drERSNiSuA', 'nyc': '1pWmLMPm_ICRZKMmvsTrm8RwPzeztfPb0owTvbdoWmZk',
-    'stl': 'e/2PACX-1vRe2KLm9TyQp-qMs6q4y-jEcJUkGjB5zXMF3D6-fn-3EwpL3RCGyivvX1SmT8KXtuWge3fjYoreGI_9'}  # Stellar = published-to-web sheet
+    'stl': 'e/2PACX-1vRe2KLm9TyQp-qMs6q4y-jEcJUkGjB5zXMF3D6-fn-3EwpL3RCGyivvX1SmT8KXtuWge3fjYoreGI_9'    }  # Stellar = published-to-web sheet
+SHEETS.update({
+    'ankit': '18vzkOQ08YnC_fuhMF1uJ9PpZrmVM-LpIFYb9BZ6nxNo',
+    'mhr': '1tE7OOOXMo7IkFde1-YCHNId2K_ejULHxmuY0z9kupAI',
+    'benz': '1KAhpGxs0tigXOOaACcDOay_GzD62m0Jauo1r7v70G0U',
+    'golden': '1UuxVdiSiUPN1BQPehj2xET_0G-XZmPIE'})
 ALIAS = {'nev': 'newview', 'pmi': 'pmi', 'wiz': 'wiz', 'hn': 'hn308', 'lig': 'lightning', 'gen': 'genesis', 'hyu': 'hyundai',
-         'alx': 'autologicx', 'nyc': 'nyclife', 'stl': 'stellar'}
+         'alx': 'autologicx', 'nyc': 'nyclife', 'stl': 'stellar',
+         'ankit': 'ankit', 'mhr': 'mhr', 'benz': 'benzornothing', 'golden': 'golden'}
 def surl(k):
     if SHEETS[k].startswith('e/'): return f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/pubhtml'
     return f'https://docs.google.com/spreadsheets/d/{SHEETS[k]}/edit'
@@ -194,7 +201,9 @@ def p_newview(wb):
             msrp = approx = None
             if msrp_l:
                 mm = re.sub(r'[xX]', '0', msrp_l)
-                msrp = k_amount(mm); approx = 'Y (lower bound, "xxx" in sheet)' if re.search('[xX]', msrp_l) else 'N'
+                msrp = k_amount(mm)
+                approx = ('Y (lower bound, "xxx" in sheet)' if re.search('[xX]', msrp_l) else
+                          'Y (rounded, "k" in sheet)' if re.search(r'\d\s*[kK]\s*$', msrp_l) else 'N')
             das = num(r[cdas]) if cdas is not None else None
             extras = [cell_str(c) for j, c in enumerate(r) if j > max(cm, cmsrp, cterm, cdas, cpay) and j != 7 and cell_str(c)]
             low = name.lower()
@@ -443,6 +452,10 @@ def p_hn(wb):
                 if ys and not isinstance(yv, (int, float)): prev_note = ys
                 continue
             sold = bool(re.match(r'sold', ys, re.I))
+            # Loaner BMW keeps the year and puts SOLD in the separate column before it.
+            separate_sold = next((cell_str(c) for j, c in enumerate(r)
+                                  if j != cy and isinstance(c, str) and re.fullmatch(r'\s*sold(?:\s*out)?\s*', c, re.I)), None)
+            if separate_sold: sold = True
             year = int(yv) if isinstance(yv, (int, float)) else None
             pay = num(r[cp])
             if pay is None: continue  # no quoted monthly (custom order / sold-out placeholder)
@@ -463,7 +476,7 @@ def p_hn(wb):
             if cst is not None and cell_str(r[cst]): note.append(f'state for reg: {cell_str(r[cst])}')
             if cop is not None and cell_str(r[cop]): note.append(f'Options: {cell_str(r[cop])}')
             if ws.title == 'Loaner BMW' and cell_str(r[11]) and not (cell_str(r[11]) or '').startswith('http'): note.append(f'Options: {cell_str(r[11])}')
-            if sold: note.append('SOLD (per sheet)' if ys.lower() == 'sold' else f'{ys.upper()} (per sheet)')
+            if sold: note.append('SOLD (per sheet)' if ys.lower() == 'sold' or separate_sold else f'{ys.upper()} (per sheet)')
             if prev_note: note.append(prev_note)
             out.append(deal(**B, source_tab=ws.title, tab_updated_per_sheet=title,
                             unit_type_status=f'{kind} - ' + ('Sold' if sold else 'Available (listed)') if kind != 'Loaner' or ws.title != 'Loaner BMW' else 'Loaner - Loaner (<15k mi per sheet)' + (' - Sold' if sold else ''),
@@ -583,7 +596,7 @@ def p_cumming(wb, which):
             tm = re.match(r'(\d+)\s*/\s*([\d.]+)', termtxt or '')
             term = int(tm.group(1)) if tm else (int(dt_m.group(1)) if dt_m else None)
             miles = int(float(tm.group(2)) * 1000) if tm else (int(dt_m.group(2).replace(',', '')) if dt_m else None)
-            status_cell = next((cell_str(c) for c in r[9:] if cell_str(c) and re.fullmatch(r'sold|pending', cell_str(c), re.I)), None)
+            status_cell = next((cell_str(c) for c in r[1:] if cell_str(c) and re.fullmatch(r'sold(?:\s*out)?|pending', cell_str(c), re.I)), None)
             extras = [f'Stock {c0}', f'{cell_str(g("^exterior"))} / {cell_str(g("^interior"))}']
             extras += alt_notes
             for lab in ('comp/loyalty', 'lease cash', 'miles'):
@@ -635,7 +648,8 @@ def infer_years(rows):
 
 PARSERS = [('nev', p_newview), ('pmi', p_pmi), ('wiz', p_wiz), ('hn', p_hn), ('lig', p_lig),
            ('gen', lambda wb: p_cumming(wb, 'gen')), ('hyu', lambda wb: p_cumming(wb, 'hyu')),
-           ('alx', lambda wb: parsers_extra.p_alx(wb)), ('nyc', lambda wb: parsers_extra.p_nyc(wb)), ('stl', lambda wb: parsers_extra.p_stl(wb))]
+           ('alx', lambda wb: parsers_extra.p_alx(wb)), ('nyc', lambda wb: parsers_extra.p_nyc(wb)), ('stl', lambda wb: parsers_extra.p_stl(wb)),
+           ('ankit', parsers_additional.p_ankit), ('mhr', parsers_additional.p_mhr), ('benz', parsers_additional.p_benz), ('golden', parsers_additional.p_golden)]
 
 CHEAPEST_PER_MODEL = ('Rivian (manufacturer)', 'Tesla (manufacturer)')   # manufacturers where only the lowest-payment offer per model is published
 def cheapest_per_model(offers):
@@ -673,6 +687,7 @@ def main():
         rows = fn(wb); allrows += rows
         print(f'{k}: {len(rows)} rows', file=sys.stderr)
     infer_years(allrows)
+    parsers_additional.mark_stale(allrows)
     if a.extra:
         ex = cheapest_per_model(json.load(open(a.extra))); allrows += [dict(deal(**e), year_inferred=bool(e.get('year_inferred', False))) for e in ex]; print(f'extra: {len(ex)} rows', file=sys.stderr)
     json.dump(allrows, open(a.out_json, 'w'), indent=1, ensure_ascii=False)
@@ -682,6 +697,8 @@ def main():
 RAW_TABS = {'nev': 'Raw - neviewauto', 'pmi': 'Raw - PMI', 'wiz': 'Raw - Lease Wizards', 'hn': 'Raw - HN308',
             'lig': 'Raw - Lightning Auto', 'gen': 'Raw - Genesis-Hyundai GA', 'hyu': 'Raw - Genesis-Hyundai GA',
             'alx': 'Raw - Autologicx', 'nyc': 'Raw - NYCLIFE', 'stl': 'Raw - Stellar Auto'}
+RAW_TABS.update({'ankit': 'Raw - Ankit 360auto', 'mhr': 'Raw - MHR Auto Group', 'benz': 'Raw - BENZORNOTHING', 'golden': 'Raw - GoldenRocksAuto'})
+
 def write_xlsx(path, rows, wbs):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     from validate_and_export import COLS, KEYS
@@ -692,8 +709,10 @@ def write_xlsx(path, rows, wbs):
     ws.auto_filter.ref = f'A1:{openpyxl.utils.get_column_letter(len(COLS))}{ws.max_row}'
     done = set()
     for k, tab in RAW_TABS.items():
-        if tab not in done and tab in wb.sheetnames:
-            wsr = wb[tab]; wsr.delete_rows(1, wsr.max_row); wsr.append(['Source Tab', 'Row #', 'Cells (as exported)']); done.add(tab)
+        if tab not in done:
+            wsr = wb[tab] if tab in wb.sheetnames else wb.create_sheet(tab, wb.sheetnames.index('Method & Notes') if 'Method & Notes' in wb.sheetnames else None)
+            if wsr.max_row: wsr.delete_rows(1, wsr.max_row)
+            wsr.append(['Source Tab', 'Row #', 'Cells (as exported)']); done.add(tab)
         wsr = wb[tab]
         for s in wbs[k].worksheets:
             for i, r in enumerate(s.iter_rows(values_only=True), 1):
