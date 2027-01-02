@@ -1,10 +1,10 @@
 {
- "updated_at": "2027-01-01T13:19:41+00:00",
- "data_month": "2027-01",
- "source": "Leasehackr broker public Google Sheets + manufacturer lease offer pages",
- "deal_count": 1314,
- "broker_count": 15,
- "year_inferred_count": 69,
- "posted_date_min": "2026-03-11",
- "posted_date_max": "2027-01-01"
+  "updated_at": "2027-01-02T00:54:51+00:00",
+  "data_month": "2027-01",
+  "source": "radar-lease-deals main (Leasehackr broker public/shared Google Sheets + manufacturer lease offers)",
+  "deal_count": 1576,
+  "broker_count": 14,
+  "expired_removed": 79,
+  "december_unconfirmed_removed": 527,
+  "duplicates_removed": 43
 }
